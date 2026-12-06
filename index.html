@@ -3,21 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PedriinCanais - IPTV Premium | O Melhor Entretenimento</title>
+    <title>PedriinCanais - IPTV Premium | Especial de Natal</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
-            --bg-dark: #07070a;
-            --bg-card: #121217;
-            --primary: #ff1f5a;
-            --secondary: #7928ca;
+            --bg-dark: #090b10;
+            --bg-card: #12151e;
+            --primary: #e62e4d;
+            --secondary: #d4af37;
+            --pine: #198754;
             --accent: #25d366;
+            --gold-soft: #ffd166;
             --text: #ffffff;
-            --text-secondary: #a0a0b0;
-            --gradient: linear-gradient(135deg, #ff1f5a 0%, #7928ca 100%);
-            --border: rgba(255, 255, 255, 0.08);
+            --text-secondary: #b4bacb;
+            --gradient: linear-gradient(135deg, #d91e36 0%, #f59e0b 55%, #b91c1c 100%);
+            --btn-gradient: linear-gradient(90deg, #dc2626 0%, #eab308 50%, #dc2626 100%);
+            --border: rgba(255, 209, 102, 0.14);
         }
 
         * {
@@ -30,23 +33,117 @@
 
         body {
             background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 15% 12%, rgba(220, 38, 38, 0.18) 0%, transparent 42%),
+                radial-gradient(circle at 85% 18%, rgba(245, 158, 11, 0.16) 0%, transparent 40%),
+                radial-gradient(circle at 50% 62%, rgba(25, 135, 84, 0.10) 0%, transparent 55%),
+                linear-gradient(180deg, #090b10 0%, #0d1018 45%, #080a0f 100%);
             color: var(--text);
             line-height: 1.6;
             overflow-x: hidden;
+            position: relative;
+        }
+
+        /* NEVE SUAVE NO FUNDO */
+        .snow-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: rgba(255, 255, 255, 0.72);
+            text-shadow: 0 0 8px rgba(255, 223, 145, 0.45);
+            user-select: none;
+            animation-name: snowfall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-20px) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.85;
+            }
+            88% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(105vh) translateX(28px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* BRILHO DESLIZANTE NOS BOTÕES */
+        @keyframes shineSweep {
+            0% {
+                left: -75%;
+            }
+            45%, 100% {
+                left: 130%;
+            }
+        }
+
+        @keyframes festivePulse {
+            0%, 100% {
+                box-shadow: 0 6px 22px rgba(220, 38, 38, 0.35), 0 0 0 0 rgba(250, 204, 21, 0.35);
+            }
+            50% {
+                box-shadow: 0 8px 28px rgba(245, 158, 11, 0.45), 0 0 0 6px rgba(250, 204, 21, 0);
+            }
+        }
+
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-shine::after {
+            content: "";
+            position: absolute;
+            top: -20%;
+            left: -75%;
+            width: 45%;
+            height: 140%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.35),
+                transparent
+            );
+            transform: skewX(-22deg);
+            animation: shineSweep 3.4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        header, section, footer, .whatsapp-float, .modal {
+            position: relative;
+            z-index: 10;
         }
 
         header {
+            position: fixed;
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 15px 5%;
-            background: rgba(7, 7, 10, 0.95);
-            backdrop-filter: blur(10px);
-            position: fixed;
+            background: rgba(9, 11, 16, 0.92);
+            backdrop-filter: blur(12px);
             width: 100%;
             top: 0;
             z-index: 1000;
             border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
         }
 
         .header-actions {
@@ -57,7 +154,7 @@
 
         .currency-switch {
             display: flex;
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.06);
             border: 1px solid var(--border);
             border-radius: 50px;
             padding: 3px;
@@ -81,7 +178,7 @@
         .currency-btn.active {
             background: var(--gradient);
             color: white;
-            box-shadow: 0 2px 10px rgba(255, 31, 90, 0.3);
+            box-shadow: 0 2px 12px rgba(230, 46, 77, 0.4);
         }
 
         .logo {
@@ -112,7 +209,7 @@
         }
 
         .btn-header {
-            background-color: var(--accent);
+            background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
             color: #fff;
             padding: 8px 16px;
             border-radius: 50px;
@@ -123,17 +220,18 @@
             align-items: center;
             gap: 6px;
             transition: 0.3s ease;
-            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.28);
+            border: 1px solid rgba(255, 209, 102, 0.35);
         }
 
         .btn-header:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 22px rgba(34, 197, 94, 0.45);
         }
 
         .hero {
-            padding: 130px 5% 50px;
-            background: radial-gradient(circle at 50% 30%, rgba(121, 40, 202, 0.15) 0%, transparent 70%);
+            padding: 130px 5% 55px;
+            background: radial-gradient(circle at 50% 25%, rgba(217, 30, 54, 0.16) 0%, rgba(245, 158, 11, 0.08) 42%, transparent 72%);
             text-align: center;
             display: flex;
             flex-direction: column;
@@ -141,16 +239,17 @@
         }
 
         .badge-premium {
-            background: rgba(255, 31, 90, 0.1);
-            color: var(--primary);
-            padding: 6px 16px;
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--gold-soft);
+            padding: 7px 18px;
             border-radius: 50px;
             font-weight: 700;
             font-size: 0.8rem;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             margin-bottom: 20px;
-            border: 1px solid rgba(255, 31, 90, 0.2);
+            border: 1px solid rgba(255, 209, 102, 0.35);
             text-transform: uppercase;
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.15);
         }
 
         .hero h1 {
@@ -158,7 +257,7 @@
             font-weight: 800;
             line-height: 1.2;
             margin-bottom: 15px;
-            max-width: 800px;
+            max-width: 820px;
         }
 
         .hero h1 span {
@@ -181,8 +280,8 @@
             position: relative;
             overflow: hidden;
             border-radius: 20px;
-            border: 1px solid var(--border);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 209, 102, 0.25);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 28px rgba(217, 30, 54, 0.16);
         }
 
         .slides {
@@ -206,19 +305,21 @@
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.6);
-            color: white;
-            border: none;
+            background: rgba(9, 11, 16, 0.72);
+            color: var(--gold-soft);
+            border: 1px solid rgba(255, 209, 102, 0.3);
             padding: 12px 18px;
             font-size: 1.2rem;
             cursor: pointer;
             border-radius: 50%;
             z-index: 10;
-            transition: background 0.3s ease;
+            transition: all 0.3s ease;
         }
 
         .prev-btn:hover, .next-btn:hover {
-            background: rgba(255, 31, 90, 0.8);
+            background: var(--gradient);
+            color: #fff;
+            transform: translateY(-50%) scale(1.08);
         }
 
         .prev-btn { left: 15px; }
@@ -236,14 +337,14 @@
             height: 10px;
             width: 10px;
             margin: 0 4px;
-            background-color: rgba(255, 255, 255, 0.5);
+            background-color: rgba(255, 255, 255, 0.45);
             border-radius: 50%;
             display: inline-block;
             transition: 0.3s;
         }
 
         .dot.active {
-            background-color: var(--primary);
+            background-color: var(--gold-soft);
             width: 25px;
             border-radius: 10px;
         }
@@ -272,7 +373,7 @@
             font-weight: 600;
         }
 
-        .check-item i { color: var(--accent); }
+        .check-item i { color: #34d399; }
 
         .hero-buttons {
             display: flex;
@@ -282,35 +383,44 @@
         }
 
         .btn-primary {
-            background: var(--gradient);
+            background: var(--btn-gradient);
+            background-size: 200% auto;
             color: #fff;
             padding: 16px 35px;
             border-radius: 50px;
-            font-weight: 700;
+            font-weight: 800;
             font-size: 1rem;
             text-decoration: none;
             display: flex;
             align-items: center;
             gap: 10px;
-            transition: 0.3s ease;
-            box-shadow: 0 4px 20px rgba(255, 31, 90, 0.3);
+            transition: all 0.35s ease;
+            border: 1px solid rgba(255, 209, 102, 0.45);
+            animation: festivePulse 2.8s infinite;
         }
 
         .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(255, 31, 90, 0.5);
+            background-position: right center;
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 10px 28px rgba(245, 158, 11, 0.45);
         }
 
         .btn-secondary {
-            background: rgba(255, 255, 255, 0.05);
-            color: #fff;
+            background: rgba(255, 209, 102, 0.08);
+            color: var(--gold-soft);
             padding: 16px 35px;
             border-radius: 50px;
             font-weight: 700;
             font-size: 1rem;
             text-decoration: none;
-            border: 1px solid var(--border);
-            transition: 0.3s ease;
+            border: 1px solid rgba(255, 209, 102, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 209, 102, 0.16);
+            transform: translateY(-2px);
+            color: #fff;
         }
 
         .section-title {
@@ -343,11 +453,18 @@
         }
 
         .benefit-card {
-            background: var(--bg-card);
+            background: rgba(18, 21, 30, 0.88);
             border: 1px solid var(--border);
             padding: 30px 20px;
-            border-radius: 16px;
+            border-radius: 18px;
             text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 209, 102, 0.4);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
         }
 
         .benefit-card .icon-box {
@@ -356,7 +473,7 @@
         }
 
         .compatibility {
-            background: rgba(255, 255, 255, 0.01);
+            background: linear-gradient(180deg, rgba(25, 135, 84, 0.05) 0%, rgba(220, 38, 38, 0.05) 100%);
             border-top: 1px solid var(--border);
             border-bottom: 1px solid var(--border);
             padding: 60px 5%;
@@ -372,12 +489,18 @@
         }
 
         .device-card {
-            background: var(--bg-card);
+            background: rgba(18, 21, 30, 0.9);
             border: 1px solid var(--border);
             padding: 20px;
-            border-radius: 12px;
+            border-radius: 14px;
             font-weight: 600;
             font-size: 0.9rem;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .device-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 209, 102, 0.4);
         }
 
         .device-card i {
@@ -402,10 +525,10 @@
             margin-top: 40px;
         }
 
-        /* ESTILO DOS CARTOES AJUSTADO AO MODELO 1 */
+        /* ESTILO DOS CARTOES AJUSTADO AO TEMA NATALINO */
         .plan-card {
-            background: #121318;
-            border: 1px solid #22242b;
+            background: rgba(18, 21, 30, 0.94);
+            border: 1px solid rgba(255, 209, 102, 0.16);
             border-radius: 20px;
             padding: 28px 22px;
             position: relative;
@@ -413,16 +536,19 @@
             flex-direction: column;
             justify-content: space-between;
             text-align: left;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
         }
 
         .plan-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-6px);
+            border-color: rgba(255, 209, 102, 0.42);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), 0 0 22px rgba(245, 158, 11, 0.14);
         }
 
         .plan-card.featured {
-            border: 2px solid var(--primary);
-            box-shadow: 0 10px 30px rgba(255, 31, 90, 0.25);
+            border: 2px solid var(--secondary);
+            box-shadow: 0 12px 34px rgba(220, 38, 38, 0.25), 0 0 26px rgba(245, 158, 11, 0.18);
         }
 
         .plan-badge {
@@ -439,13 +565,14 @@
             text-transform: uppercase;
             white-space: nowrap;
             letter-spacing: 1px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
         }
 
         .badge-economia {
             display: inline-block;
-            background-color: rgba(34, 197, 94, 0.15);
-            color: #22c55e;
-            border: 1px solid #22c55e;
+            background-color: rgba(25, 135, 84, 0.2);
+            color: #4ade80;
+            border: 1px solid rgba(74, 222, 128, 0.55);
             font-size: 13px;
             font-weight: 600;
             padding: 6px 14px;
@@ -458,7 +585,7 @@
             font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 1px;
-            color: var(--text-secondary);
+            color: var(--gold-soft);
             text-transform: uppercase;
             margin-bottom: 2px;
         }
@@ -519,7 +646,7 @@
         }
 
         .plan-list li .check-icon {
-            color: #22c55e;
+            color: #4ade80;
             font-weight: bold;
             font-size: 14px;
         }
@@ -528,7 +655,8 @@
             display: block;
             width: 100%;
             text-align: center;
-            background: linear-gradient(90deg, #ff007a 0%, #7928ca 100%);
+            background: var(--btn-gradient);
+            background-size: 200% auto;
             color: #ffffff;
             font-weight: 800;
             font-size: 15px;
@@ -537,13 +665,14 @@
             text-decoration: none;
             letter-spacing: 0.5px;
             box-sizing: border-box;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-            border: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 209, 102, 0.4);
         }
 
         .btn-plan:hover {
-            opacity: 0.9;
-            transform: translateY(-2px);
+            background-position: right center;
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35);
         }
 
         /* DEPOIMENTOS */
@@ -561,25 +690,25 @@
         }
 
         .testimonial-card {
-            background: var(--bg-card);
+            background: rgba(18, 21, 30, 0.9);
             border: 1px solid var(--border);
             border-radius: 18px;
             padding: 25px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            box-shadow: 0 6px 24px rgba(0,0,0,0.35);
         }
 
         .stars {
-            color: #ffb400;
+            color: #fbbf24;
             font-size: 1.1rem;
             margin-bottom: 15px;
         }
 
         .testimonial-text {
             font-size: 0.95rem;
-            color: #e0e0e0;
+            color: #e5e7eb;
             font-style: italic;
             margin-bottom: 20px;
         }
@@ -588,7 +717,7 @@
             display: flex;
             align-items: center;
             gap: 15px;
-            border-top: 1px solid rgba(255,255,255,0.05);
+            border-top: 1px solid rgba(255,255,255,0.06);
             padding-top: 15px;
         }
 
@@ -596,7 +725,7 @@
             width: 48px;
             height: 48px;
             border-radius: 50%;
-            border: 2px solid var(--primary);
+            border: 2px solid var(--secondary);
             object-fit: cover;
         }
 
@@ -631,7 +760,7 @@
         }
 
         .faq-item {
-            background: var(--bg-card);
+            background: rgba(18, 21, 30, 0.9);
             border: 1px solid var(--border);
             border-radius: 12px;
             overflow: hidden;
@@ -644,6 +773,11 @@
             justify-content: space-between;
             align-items: center;
             cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .faq-question:hover {
+            color: var(--gold-soft);
         }
 
         .faq-answer {
@@ -658,18 +792,18 @@
         .faq-item.active .faq-answer {
             max-height: 250px;
             padding: 0 20px 20px 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .cta-final {
-            background: radial-gradient(circle at bottom, rgba(255, 31, 90, 0.15) 0%, transparent 70%);
+            background: radial-gradient(circle at bottom, rgba(220, 38, 38, 0.16) 0%, rgba(245, 158, 11, 0.08) 45%, transparent 75%);
             border-top: 1px solid var(--border);
             text-align: center;
             padding: 60px 5%;
         }
 
         footer {
-            background: #040406;
+            background: #06070b;
             border-top: 1px solid var(--border);
             padding: 50px 5% 20px;
             font-size: 0.9rem;
@@ -693,7 +827,7 @@
         .footer-col ul { list-style: none; }
         .footer-col ul li { margin-bottom: 10px; }
         .footer-col ul li a { color: var(--text-secondary); text-decoration: none; transition: 0.3s; }
-        .footer-col ul li a:hover { color: var(--primary); }
+        .footer-col ul li a:hover { color: var(--gold-soft); }
 
         .footer-bottom {
             text-align: center;
@@ -706,7 +840,7 @@
             position: fixed;
             bottom: 20px;
             right: 20px;
-            background-color: var(--accent);
+            background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
             color: white;
             width: 60px;
             height: 60px;
@@ -715,9 +849,15 @@
             justify-content: center;
             align-items: center;
             font-size: 1.8rem;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.45);
             z-index: 1000;
             text-decoration: none;
+            border: 2px solid rgba(255, 209, 102, 0.55);
+            transition: transform 0.25s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.08) translateY(-2px);
         }
 
         .modal {
@@ -753,6 +893,9 @@
 </head>
 <body>
 
+    <!-- CHUVA DE NEVE NATALINA NO FUNDO -->
+    <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
     <header>
         <a href="#" class="logo">
             <img src="logo.png" alt="PedriinCanais" onerror="this.style.display='none'; document.getElementById('logo-text').style.display='block';">
@@ -766,15 +909,15 @@
                 <button class="currency-btn" id="btnJPY" onclick="setCurrency('JPY')">🇯🇵 JPY</button>
             </div>
 
-            <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Vim%20pelo%20site%20pedriincanais.shop%20e%20quero%20o%20teste%20gr%C3%A1tis%20de%204%20horas." class="btn-header" target="_blank">
+            <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Vim%20pelo%20site%20pedriincanais.shop%20e%20quero%20o%20teste%20gr%C3%A1tis%20de%204%20horas." class="btn-header btn-shine" target="_blank">
                 <i class="fab fa-whatsapp"></i> <span>Teste Grátis</span>
             </a>
         </div>
     </header>
 
     <section class="hero">
-        <span class="badge-premium">🔴 100% Online e Seguro</span>
-        <h1>O MELHOR <span>IPTV</span> PARA SUA CASA</h1>
+        <span class="badge-premium">🎄 Especial de Natal • 100% Online e Seguro</span>
+        <h1>O MELHOR <span>IPTV</span> PARA SUA CASA NESTE NATAL</h1>
         <p class="subtitle">Filmes, Séries, Canais Ao Vivo, Futebol, UFC, Fórmula 1 e muito mais sem travamentos!</p>
 
         <div class="slider-section">
@@ -804,10 +947,10 @@
         </div>
 
         <div class="hero-buttons">
-            <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Vim%20pelo%20site%20pedriincanais.shop%20e%20quero%20o%20teste%20gr%C3%A1tis%20de%204%20horas." class="btn-primary" target="_blank">
+            <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Vim%20pelo%20site%20pedriincanais.shop%20e%20quero%20o%20teste%20gr%C3%A1tis%20de%204%20horas." class="btn-primary btn-shine" target="_blank">
                 <i class="fas fa-play"></i> SOLICITAR TESTE GRÁTIS
             </a>
-            <a href="#planos" class="btn-secondary">VER PLANOS</a>
+            <a href="#planos" class="btn-secondary btn-shine">🎅 VER PLANOS DE NATAL</a>
         </div>
     </section>
 
@@ -858,7 +1001,7 @@
     <!-- PLANOS -->
     <section class="plans" id="planos">
         <div class="section-title">
-            <h2>NOSSOS <span>PLANOS</span></h2>
+            <h2>PLANOS <span>ESPECIAIS DE NATAL</span></h2>
             <p>Escolha o plano ideal para você e sua família.</p>
         </div>
         <div class="plans-grid">
@@ -867,7 +1010,7 @@
             <div class="plan-card">
                 <div>
                     <div class="badge-economia" id="eco-p1">PLANO BASE</div>
-                    <div class="plan-brand">PLANO PEDRIINCANAIS</div>
+                    <div class="plan-brand">PLANO PEDRIINCANAIS • NATAL</div>
                     <div class="plan-duration">1 MÊS</div>
 
                     <div class="price-label">POR APENAS:</div>
@@ -886,14 +1029,14 @@
                         <li><span class="check-icon">✓</span> Assista no computador</li>
                     </ul>
                 </div>
-                <a id="link-p1" href="#" class="btn-plan" target="_blank" rel="noopener noreferrer">ASSINAR AGORA</a>
+                <a id="link-p1" href="#" class="btn-plan btn-shine" target="_blank" rel="noopener noreferrer">🎄 ASSINAR AGORA</a>
             </div>
 
             <!-- PLANO 2 TELAS MENSAL -->
             <div class="plan-card">
                 <div>
                     <div class="badge-economia" id="eco-p2">DUPLO ACESSO</div>
-                    <div class="plan-brand">PLANO PEDRIINCANAIS</div>
+                    <div class="plan-brand">PLANO PEDRIINCANAIS • NATAL</div>
                     <div class="plan-duration">1 MÊS (2 TELAS)</div>
 
                     <div class="price-label">POR APENAS:</div>
@@ -912,14 +1055,14 @@
                         <li><span class="check-icon">✓</span> Assista no computador</li>
                     </ul>
                 </div>
-                <a id="link-p2" href="#" class="btn-plan" target="_blank" rel="noopener noreferrer">ASSINAR AGORA</a>
+                <a id="link-p2" href="#" class="btn-plan btn-shine" target="_blank" rel="noopener noreferrer">🎄 ASSINAR AGORA</a>
             </div>
 
             <!-- PLANO TRIMESTRAL -->
             <div class="plan-card">
                 <div>
                     <div class="badge-economia" id="eco-p3">Economize R$ 10,00</div>
-                    <div class="plan-brand">PLANO PEDRIINCANAIS</div>
+                    <div class="plan-brand">PLANO PEDRIINCANAIS • NATAL</div>
                     <div class="plan-duration">3 MESES</div>
 
                     <div class="price-label">DE <span class="price-original" id="orig-p3">R$ 105,00</span> POR APENAS:</div>
@@ -938,14 +1081,14 @@
                         <li><span class="check-icon">✓</span> Assista no computador</li>
                     </ul>
                 </div>
-                <a id="link-p3" href="#" class="btn-plan" target="_blank" rel="noopener noreferrer">ASSINAR AGORA</a>
+                <a id="link-p3" href="#" class="btn-plan btn-shine" target="_blank" rel="noopener noreferrer">🎄 ASSINAR AGORA</a>
             </div>
 
             <!-- PLANO SEMESTRAL -->
             <div class="plan-card">
                 <div>
                     <div class="badge-economia" id="eco-p4">Economize R$ 50,00</div>
-                    <div class="plan-brand">PLANO PEDRIINCANAIS</div>
+                    <div class="plan-brand">PLANO PEDRIINCANAIS • NATAL</div>
                     <div class="plan-duration">6 MESES</div>
 
                     <div class="price-label">DE <span class="price-original" id="orig-p4">R$ 210,00</span> POR APENAS:</div>
@@ -963,15 +1106,15 @@
                         <li><span class="check-icon">✓</span> Assista no computador</li>
                     </ul>
                 </div>
-                <a id="link-p4" href="#" class="btn-plan" target="_blank" rel="noopener noreferrer">ASSINAR AGORA</a>
+                <a id="link-p4" href="#" class="btn-plan btn-shine" target="_blank" rel="noopener noreferrer">🎄 ASSINAR AGORA</a>
             </div>
 
             <!-- PLANO ANUAL VIP -->
             <div class="plan-card featured">
-                <span class="plan-badge">👑 O MAIS VENDIDO</span>
+                <span class="plan-badge">🎅 PRESENTE VIP DE NATAL</span>
                 <div>
                     <div class="badge-economia" id="eco-p5" style="margin-top: 10px;">Economize R$ 170,00</div>
-                    <div class="plan-brand">PLANO PEDRIINCANAIS</div>
+                    <div class="plan-brand">PLANO PEDRIINCANAIS • NATAL</div>
                     <div class="plan-duration">1 ANO VIP</div>
 
                     <div class="price-label">DE <span class="price-original" id="orig-p5">R$ 420,00</span> POR APENAS:</div>
@@ -989,7 +1132,7 @@
                         <li><span class="check-icon">✓</span> Assista no computador</li>
                     </ul>
                 </div>
-                <a id="link-p5" href="#" class="btn-plan" target="_blank" rel="noopener noreferrer">ASSINAR AGORA</a>
+                <a id="link-p5" href="#" class="btn-plan btn-shine" target="_blank" rel="noopener noreferrer">🎄 ASSINAR AGORA</a>
             </div>
 
         </div>
@@ -1055,7 +1198,7 @@
     <section class="cta-final">
         <h2>AINDA TEM DÚVIDAS?</h2>
         <p style="color: var(--text-secondary); margin-bottom: 25px;">Chame nossa equipe no WhatsApp para tirar qualquer dúvida na hora!</p>
-        <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Ainda%20tenho%20algumas%20d%C3%BAvidas%20sobre%20o%20servi%C3%A7o." class="btn-primary" style="display:inline-flex;" target="_blank">
+        <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Ainda%20tenho%20algumas%20d%C3%BAvidas%20sobre%20o%20servi%C3%A7o." class="btn-primary btn-shine" style="display:inline-flex;" target="_blank">
             <i class="fab fa-whatsapp"></i> FALE CONOSCO NO WHATSAPP
         </a>
     </section>
@@ -1063,7 +1206,7 @@
     <footer>
         <div class="footer-grid">
             <div class="footer-col">
-                <h4 style="color:var(--primary)">PEDRIINCANAIS</h4>
+                <h4 style="color:var(--gold-soft)">🎄 PEDRIINCANAIS</h4>
                 <p>O melhor serviço de entretenimento online do Brasil e do Japão. Qualidade, estabilidade e suporte 24 horas.</p>
             </div>
             <div class="footer-col">
@@ -1090,11 +1233,11 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2019 PedriinCanais - Todos os direitos reservados.</p>
+            <p>&copy; 2026 PedriinCanais - Todos os direitos reservados. Feliz Natal!</p>
         </div>
     </footer>
 
-    <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20o%20teste%20gr%C3%A1tis." class="whatsapp-float" target="_blank">
+    <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20o%20teste%20gr%C3%A1tis." class="whatsapp-float" target="_blank" aria-label="WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -1138,7 +1281,7 @@
 
         function buildWhatsAppLink(planoNome, price) {
             const mensagem = [
-                "Olá! Vim pelo site pedriincanais.shop.",
+                "Olá! Vim pelo site pedriincanais.shop (Especial de Natal). 🎄",
                 "",
                 `📌 *Plano escolhido:* ${planoNome}`,
                 `💰 *Valor:* ${price}`,
@@ -1172,6 +1315,24 @@
         }
 
         setCurrency('BRL');
+
+        // Gera flocos de neve suaves no fundo
+        (function createSnowflakes() {
+            const snowLayer = document.getElementById('snowLayer');
+            if (!snowLayer) return;
+            const count = 24;
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+                flake.innerHTML = '❄';
+                flake.style.left = `${Math.random() * 100}%`;
+                flake.style.fontSize = `${(Math.random() * 10 + 10).toFixed(1)}px`;
+                const duration = (Math.random() * 8 + 9).toFixed(1);
+                flake.style.animationDuration = `${duration}s`;
+                flake.style.animationDelay = `${(Math.random() * 8).toFixed(1)}s`;
+                snowLayer.appendChild(flake);
+            }
+        })();
 
         // Lógica do Slider
         let slideIndex = 0;
@@ -1229,7 +1390,7 @@
                             <p class="testimonial-text">"${item.texto}"</p>
                         </div>
                         <div class="user-info">
-                            <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(item.nome)}&background=ff1f5a&color=fff" alt="${item.nome}" class="user-avatar">
+                            <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(item.nome)}&background=d91e36&color=fff" alt="${item.nome}" class="user-avatar">
                             <div class="user-details">
                                 <h4>${item.nome}</h4>
                                 <span>${item.local}</span>
@@ -1266,7 +1427,7 @@
 
             if(type === 'privacidade') {
                 modalText.innerHTML = `
-                    <h2 style="margin-bottom:15px; color:var(--primary);">Política de Privacidade</h2>
+                    <h2 style="margin-bottom:15px; color:var(--gold-soft);">Política de Privacidade</h2>
                     <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:15px;">Última atualização: 12/09/2026</p>
                     <p>Esta página é mantida pela <strong>PedriinCanais</strong> para explicar de forma transparente como protegemos seus dados seguindo a Lei Geral de Proteção de Dados (LGPD).</p>
                     <br>
@@ -1278,7 +1439,7 @@
                 `;
             } else {
                 modalText.innerHTML = `
-                    <h2 style="margin-bottom:15px; color:var(--primary);">Termos de Uso</h2>
+                    <h2 style="margin-bottom:15px; color:var(--gold-soft);">Termos de Uso</h2>
                     <p>Ao contratar nossos serviços, você concorda com o uso de nossos aplicativos e conexões de internet compatíveis para visualização de mídias online.</p>
                 `;
             }
