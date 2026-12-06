@@ -10,7 +10,7 @@
     <style>
         :root {
             --bg-dark: #090b16;
-            --bg-card: rgba(20, 24, 43, 0.88);
+            --bg-card: rgba(18, 22, 41, 0.84);
             --primary: #ff2a70;
             --secondary: #8b5cf6;
             --fun-green: #22c55e;
@@ -20,7 +20,7 @@
             --text: #ffffff;
             --text-secondary: #b8c0d8;
             --gradient: linear-gradient(135deg, #ff2a70 0%, #8b5cf6 52%, #22c55e 100%);
-            --border: rgba(255, 255, 255, 0.12);
+            --border: rgba(255, 255, 255, 0.13);
         }
 
         * {
@@ -33,15 +33,45 @@
 
         body {
             background-color: var(--bg-dark);
-            background-image:
-                radial-gradient(circle at 12% 14%, rgba(139, 92, 246, 0.24) 0%, transparent 38%),
-                radial-gradient(circle at 88% 18%, rgba(34, 197, 94, 0.22) 0%, transparent 40%),
-                radial-gradient(circle at 50% 48%, rgba(255, 42, 112, 0.16) 0%, transparent 48%),
-                radial-gradient(circle at 82% 82%, rgba(250, 204, 21, 0.14) 0%, transparent 42%),
-                linear-gradient(180deg, #090b16 0%, #0e1226 48%, #080b14 100%);
             color: var(--text);
             line-height: 1.6;
             overflow-x: hidden;
+            position: relative;
+        }
+
+        /* CAMADA DE FUNDO ANIMADO */
+        .bg-motion-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+            background: linear-gradient(180deg, #080a14 0%, #0d1226 50%, #070a13 100%);
+        }
+
+        #bgCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Se quiser usar um vídeo (.mp4) no futuro, basta tirar "display: none" e colocar o src */
+        .bg-video-optional {
+            display: none;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.28;
+        }
+
+        .bg-overlay-tint {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 20%, rgba(9, 11, 22, 0.25) 0%, rgba(7, 9, 19, 0.72) 100%);
         }
 
         /* ANIMAÇÕES DIVERTIDAS E LEVES */
@@ -99,7 +129,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 15px 5%;
-            background: rgba(11, 14, 28, 0.88);
+            background: rgba(11, 14, 28, 0.84);
             backdrop-filter: blur(12px);
             position: fixed;
             width: 100%;
@@ -203,7 +233,7 @@
         }
 
         .badge-premium {
-            background: linear-gradient(90deg, rgba(255, 42, 112, 0.18), rgba(34, 197, 94, 0.18));
+            background: linear-gradient(90deg, rgba(255, 42, 112, 0.2), rgba(34, 197, 94, 0.2));
             color: #fff;
             padding: 6px 18px;
             border-radius: 50px;
@@ -211,9 +241,10 @@
             font-size: 0.8rem;
             letter-spacing: 1.5px;
             margin-bottom: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             text-transform: uppercase;
             animation: badgePop 2.8s ease-in-out infinite;
+            backdrop-filter: blur(6px);
         }
 
         .hero h1 {
@@ -244,8 +275,8 @@
             position: relative;
             overflow: hidden;
             border-radius: 22px;
-            border: 1px solid rgba(139, 92, 246, 0.35);
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 28px rgba(139, 92, 246, 0.18);
+            border: 1px solid rgba(139, 92, 246, 0.38);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 28px rgba(139, 92, 246, 0.2);
         }
 
         .slides {
@@ -334,8 +365,9 @@
             gap: 10px;
             font-size: 0.95rem;
             font-weight: 600;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(18, 22, 41, 0.72);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             padding: 8px 12px;
             border-radius: 12px;
             transition: transform 0.2s ease, border-color 0.2s ease;
@@ -375,19 +407,20 @@
         }
 
         .btn-secondary {
-            background: rgba(255, 255, 255, 0.07);
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
             color: #fff;
             padding: 16px 35px;
             border-radius: 50px;
             font-weight: 700;
             font-size: 1rem;
             text-decoration: none;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             transition: 0.25s ease;
         }
 
         .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.15);
             transform: translateY(-2px);
         }
 
@@ -422,6 +455,7 @@
 
         .benefit-card {
             background: var(--bg-card);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--border);
             padding: 28px 20px;
             border-radius: 18px;
@@ -459,7 +493,7 @@
         }
 
         .compatibility {
-            background: rgba(255, 255, 255, 0.02);
+            background: rgba(11, 14, 28, 0.45);
             border-top: 1px solid var(--border);
             border-bottom: 1px solid var(--border);
             padding: 60px 5%;
@@ -476,6 +510,7 @@
 
         .device-card {
             background: var(--bg-card);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--border);
             padding: 20px;
             border-radius: 14px;
@@ -513,6 +548,7 @@
 
         .plan-card {
             background: var(--bg-card);
+            backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 22px;
             padding: 28px 22px;
@@ -666,6 +702,7 @@
 
         .testimonial-card {
             background: var(--bg-card);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--border);
             border-radius: 18px;
             padding: 25px;
@@ -742,6 +779,7 @@
 
         .faq-item {
             background: var(--bg-card);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--border);
             border-radius: 14px;
             overflow: hidden;
@@ -790,7 +828,8 @@
         }
 
         footer {
-            background: #070913;
+            background: rgba(7, 9, 19, 0.88);
+            backdrop-filter: blur(10px);
             border-top: 1px solid var(--border);
             padding: 50px 5% 20px;
             font-size: 0.9rem;
@@ -874,6 +913,15 @@
     </style>
 </head>
 <body>
+
+    <!-- FUNDO ANIMADO -->
+    <div class="bg-motion-layer" aria-hidden="true">
+        <canvas id="bgCanvas"></canvas>
+        <video class="bg-video-optional" autoplay loop muted playsinline>
+            <!-- Se quiser usar um vídeo próprio no futuro, coloque o arquivo .mp4 aqui -->
+        </video>
+        <div class="bg-overlay-tint"></div>
+    </div>
 
     <header>
         <a href="#" class="logo">
@@ -1238,6 +1286,96 @@
     </div>
 
     <script>
+        // ANIMAÇÃO DE FUNDO COM LUZES E PARTÍCULAS
+        (function initAnimatedBackground() {
+            const canvas = document.getElementById('bgCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width, height;
+
+            const orbs = [
+                { xRatio: 0.18, yRatio: 0.22, r: 240, color: 'rgba(139, 92, 246, 0.24)', vx: 0.25, vy: 0.18 },
+                { xRatio: 0.82, yRatio: 0.28, r: 220, color: 'rgba(34, 197, 94, 0.22)', vx: -0.22, vy: 0.2 },
+                { xRatio: 0.52, yRatio: 0.65, r: 260, color: 'rgba(255, 42, 112, 0.19)', vx: 0.18, vy: -0.22 },
+                { xRatio: 0.78, yRatio: 0.82, r: 200, color: 'rgba(250, 204, 21, 0.15)', vx: -0.2, vy: -0.16 }
+            ];
+
+            const colors = ['#ff2a70', '#8b5cf6', '#22c55e', '#facc15', '#22d3ee'];
+            const particles = Array.from({ length: 34 }, () => ({
+                x: Math.random() * 1920,
+                y: Math.random() * 1080,
+                size: Math.random() * 3.2 + 1.4,
+                speedX: (Math.random() - 0.5) * 0.55,
+                speedY: (Math.random() - 0.5) * 0.55,
+                alpha: Math.random() * 0.55 + 0.2,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            }));
+
+            let orbPositions = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                if (orbPositions.length === 0) {
+                    orbPositions = orbs.map(o => ({
+                        x: o.xRatio * width,
+                        y: o.yRatio * height,
+                        r: o.r,
+                        color: o.color,
+                        vx: o.vx,
+                        vy: o.vy
+                    }));
+                }
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Luzes suaves flutuantes
+                orbPositions.forEach(orb => {
+                    orb.x += orb.vx;
+                    orb.y += orb.vy;
+
+                    if (orb.x < -orb.r * 0.5 || orb.x > width + orb.r * 0.5) orb.vx *= -1;
+                    if (orb.y < -orb.r * 0.5 || orb.y > height + orb.r * 0.5) orb.vy *= -1;
+
+                    const grad = ctx.createRadialGradient(orb.x, orb.y, 10, orb.x, orb.y, orb.r);
+                    grad.addColorStop(0, orb.color);
+                    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(orb.x, orb.y, orb.r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Partículas coloridas leves
+                particles.forEach(p => {
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+
+                    if (p.x < 0) p.x = width;
+                    if (p.x > width) p.x = 0;
+                    if (p.y < 0) p.y = height;
+                    if (p.y > height) p.y = 0;
+
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                requestAnimationFrame(draw);
+            }
+
+            draw();
+        })();
+
         const SUPABASE_URL = 'https://yitfwkgfswzmugzrhhbw.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlpdGZ3a2dmc3d6bXVnenJoaGJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkyMzQ4MDIsImV4cCI6MjEwNDgxMDgwMn0.VGpXA6hC2wiWa1pdI8udTVt2ahMQRKLdKHBbCmmRb3M';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
