@@ -3,24 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PedriinCanais - Futebol é aqui! | IPTV Premium</title>
+    <title>PedriinCanais - IPTV Premium | O Melhor Entretenimento</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
-            --bg-dark: #030604;
-            --bg-card: #09120d;
-            --green-neon: #4ade80;
-            --green-vibrant: #22c55e;
-            --green-dark: #15803d;
-            --blue-neon: #38bdf8;
-            --blue-glow: #0284c7;
-            --gold: #facc15;
-            --whatsapp: #25d366;
+            --bg-dark: #07070a;
+            --bg-card: #121217;
+            --primary: #ff1f5a;
+            --secondary: #7928ca;
+            --accent: #25d366;
             --text: #ffffff;
-            --text-muted: #cbd5e1;
-            --border-subtle: rgba(255, 255, 255, 0.12);
+            --text-secondary: #a0a0b0;
+            --gradient: linear-gradient(135deg, #ff1f5a 0%, #7928ca 100%);
+            --border: rgba(255, 255, 255, 0.08);
         }
 
         * {
@@ -34,940 +31,1077 @@
         body {
             background-color: var(--bg-dark);
             color: var(--text);
-            line-height: 1.5;
+            line-height: 1.6;
             overflow-x: hidden;
         }
 
-        /* TOPO IGUAL À IMAGEM */
         header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            background: rgba(3, 6, 4, 0.92);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(7, 7, 10, 0.95);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(74, 222, 128, 0.18);
-            padding: 10px 4%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-actions {
             display: flex;
             align-items: center;
-            justify-content: space-between;
             gap: 12px;
         }
 
-        .brand-logo {
+        .currency-switch {
             display: flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            font-weight: 900;
-            font-size: 1.25rem;
-            letter-spacing: -0.5px;
-        }
-
-        .brand-logo img {
-            height: 36px;
-            width: auto;
-            object-fit: contain;
-        }
-
-        .brand-play-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            background: linear-gradient(135deg, #ff1f5a, #f43f5e);
-            color: #fff;
-            font-size: 0.95rem;
-            box-shadow: 0 0 12px rgba(255, 31, 90, 0.5);
-        }
-
-        .brand-logo .txt-pedriin {
-            color: #ffffff;
-        }
-
-        .brand-logo .txt-canais {
-            color: #ff2a6d;
-        }
-
-        .nav-menu {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            list-style: none;
-        }
-
-        .nav-menu a {
-            color: #e2e8f0;
-            text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 600;
-            transition: color 0.2s;
-        }
-
-        .nav-menu a:hover {
-            color: var(--green-neon);
-        }
-
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .currency-box {
-            display: flex;
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 999px;
-            padding: 2px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 3px;
         }
 
         .currency-btn {
             background: transparent;
             border: none;
-            color: #cbd5e1;
-            font-size: 0.72rem;
+            color: var(--text-secondary);
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
             font-weight: 700;
-            padding: 4px 8px;
-            border-radius: 999px;
             cursor: pointer;
-            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.3s;
         }
 
         .currency-btn.active {
-            background: var(--green-vibrant);
-            color: #031208;
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 2px 10px rgba(255, 31, 90, 0.3);
         }
 
-        .header-wa-btn {
-            display: inline-flex;
+        .logo {
+            display: flex;
             align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: var(--whatsapp);
-            color: #ffffff;
-            font-size: 1.25rem;
             text-decoration: none;
-            box-shadow: 0 0 14px rgba(37, 211, 102, 0.45);
-            transition: transform 0.2s;
         }
 
-        .header-wa-btn:hover {
-            transform: scale(1.08);
+        .logo img {
+            max-height: 85px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+            transition: transform 0.3s ease;
         }
 
-        @media (max-width: 780px) {
-            .nav-menu { display: none; }
-            .brand-logo { font-size: 1.05rem; }
+        .logo img:hover {
+            transform: scale(1.05);
         }
 
-        /* HERO COM ESTÁDIO E FUTEBOL AO FUNDO */
-        .hero-section {
-            position: relative;
-            padding: 88px 4% 36px;
-            background:
-                linear-gradient(90deg, rgba(3, 6, 4, 0.96) 0%, rgba(3, 6, 4, 0.78) 52%, rgba(5, 35, 16, 0.65) 100%),
-                linear-gradient(180deg, rgba(3, 6, 4, 0.35) 0%, rgba(3, 6, 4, 0.98) 95%),
-                url('slide4.jpg') center/cover no-repeat;
-            border-bottom: 1px solid rgba(74, 222, 128, 0.16);
+        .logo-fallback {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
         }
 
-        .hero-inner {
-            max-width: 1080px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 24px;
+        .btn-header {
+            background-color: var(--accent);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: flex;
             align-items: center;
+            gap: 6px;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
         }
 
-        @media (max-width: 860px) {
-            .hero-inner {
-                grid-template-columns: 1fr;
-                text-align: left;
-            }
+        .btn-header:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
         }
 
-        .hero-title {
-            font-size: clamp(2.4rem, 5.5vw, 3.8rem);
-            font-weight: 900;
-            line-height: 1.03;
-            margin-bottom: 10px;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
-        }
-
-        .hero-title .line-futebol {
-            display: block;
-            color: #ffffff;
-        }
-
-        .hero-title .line-aqui {
-            display: block;
-            color: var(--green-neon);
-        }
-
-        .hero-subtitle {
-            font-size: clamp(1rem, 2.2vw, 1.35rem);
-            font-weight: 600;
-            color: #f1f5f9;
-            margin-bottom: 18px;
-            max-width: 520px;
-        }
-
-        .hero-checklist {
-            list-style: none;
+        .hero {
+            padding: 130px 5% 50px;
+            background: radial-gradient(circle at 50% 30%, rgba(121, 40, 202, 0.15) 0%, transparent 70%);
+            text-align: center;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            margin-bottom: 24px;
-        }
-
-        .hero-checklist li {
-            display: flex;
             align-items: center;
-            gap: 10px;
-            font-size: 1rem;
-            font-weight: 600;
-            color: #ffffff;
         }
 
-        .hero-checklist li i {
-            color: var(--green-neon);
-            font-size: 1.05rem;
+        .badge-premium {
+            background: rgba(255, 31, 90, 0.1);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 31, 90, 0.2);
+            text-transform: uppercase;
         }
 
-        /* BOTÃO VERDE PILL "TESTE GRÁTIS POR 4 HORAS" */
-        .btn-pill-green {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            background: linear-gradient(180deg, #65f03a 0%, #39b516 100%);
-            color: #051203;
-            font-weight: 900;
-            font-size: clamp(1rem, 2.2vw, 1.25rem);
-            padding: 13px 28px;
-            border-radius: 999px;
-            text-decoration: none;
-            border: 2px solid #b7ff9e;
-            box-shadow: 0 0 25px rgba(74, 222, 128, 0.55), 0 6px 18px rgba(0, 0, 0, 0.6);
-            transition: transform 0.2s, box-shadow 0.2s;
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            max-width: 800px;
         }
 
-        .btn-pill-green:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 0 34px rgba(74, 222, 128, 0.8), 0 8px 22px rgba(0, 0, 0, 0.7);
+        .hero h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .btn-pill-green .play-circle {
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            border: 2px solid #051203;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.75rem;
+        .hero .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin-bottom: 30px;
         }
 
-        .btn-pill-green .arrow-right {
-            font-size: 1rem;
-            font-weight: 900;
-        }
-
-        /* CARD DO CARROSSEL / VISUAL NO HERO */
-        .hero-showcase {
-            position: relative;
-            border-radius: 18px;
-            overflow: hidden;
-            border: 1px solid rgba(74, 222, 128, 0.35);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
-            background: #07100b;
-        }
-
-        .slides-track {
-            display: flex;
-            transition: transform 0.45s ease;
-        }
-
-        .slides-track img {
-            min-width: 100%;
+        .slider-section {
             width: 100%;
-            aspect-ratio: 16 / 10;
-            object-fit: cover;
-            display: block;
+            max-width: 900px;
+            margin: 0 auto 40px auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
 
-        .slide-nav {
+        .slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 100%;
+        }
+
+        .slide {
+            min-width: 100%;
+        }
+
+        .slide img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 20px;
+        }
+
+        .prev-btn, .next-btn {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.65);
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            font-size: 1.2rem;
             cursor: pointer;
-            font-size: 0.85rem;
+            border-radius: 50%;
+            z-index: 10;
+            transition: background 0.3s ease;
         }
 
-        .slide-nav.prev { left: 8px; }
-        .slide-nav.next { right: 8px; }
-
-        /* FAIXA DE 5 CATEGORIAS (ESPORTES, FILMES, SÉRIES, CANAIS, NOVELAS) */
-        .categories-wrap {
-            max-width: 980px;
-            margin: 22px auto 0;
-            padding: 0 4%;
+        .prev-btn:hover, .next-btn:hover {
+            background: rgba(255, 31, 90, 0.8);
         }
 
-        .categories-row {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
-        }
+        .prev-btn { left: 15px; }
+        .next-btn { right: 15px; }
 
-        @media (max-width: 680px) {
-            .categories-row {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        .cat-box {
-            background: rgba(12, 20, 15, 0.88);
-            border: 1.5px solid rgba(255, 255, 255, 0.24);
-            border-radius: 12px;
-            padding: 12px 8px;
+        .slider-dots {
             text-align: center;
-            transition: border-color 0.2s, transform 0.2s;
-        }
-
-        .cat-box:hover {
-            border-color: var(--green-neon);
-            transform: translateY(-2px);
-        }
-
-        .cat-box i {
-            display: block;
-            font-size: 1.45rem;
-            color: #e2e8f0;
-            margin-bottom: 5px;
-        }
-
-        .cat-box span {
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: #ffffff;
-        }
-
-        /* SEÇÃO PLANOS ESPECIAIS (AZUL 1 TELA + VERDE 2 TELAS + DEMAIS PLANOS) */
-        .plans-section {
-            max-width: 1040px;
-            margin: 0 auto;
-            padding: 36px 4% 50px;
-        }
-
-        .plans-heading {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 18px;
-        }
-
-        /* LINHA PRINCIPAL IGUAL À IMAGEM: 2 CARDS GRANDES + BENEFÍCIOS LATERAIS */
-        .featured-two-plans {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(220px, 1fr)) auto;
-            gap: 18px;
-            align-items: center;
-            margin-bottom: 28px;
-        }
-
-        @media (max-width: 860px) {
-            .featured-two-plans {
-                grid-template-columns: 1fr 1fr;
-            }
-            .side-perks {
-                grid-column: 1 / -1;
-                flex-direction: row !important;
-                flex-wrap: wrap;
-                justify-content: space-around;
-                margin-top: 8px;
-            }
-        }
-
-        @media (max-width: 540px) {
-            .featured-two-plans {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .card-neon-blue {
-            position: relative;
-            background: radial-gradient(circle at top, rgba(14, 165, 233, 0.22), rgba(5, 12, 22, 0.96) 75%);
-            border: 2.5px solid var(--blue-neon);
-            border-radius: 16px;
-            padding: 22px 16px;
-            text-align: center;
-            text-decoration: none;
-            color: #ffffff;
-            box-shadow: 0 0 22px rgba(56, 189, 248, 0.45), inset 0 0 14px rgba(56, 189, 248, 0.2);
-            transition: transform 0.2s, box-shadow 0.2s;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            min-height: 155px;
-        }
-
-        .card-neon-blue:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 0 30px rgba(56, 189, 248, 0.7), inset 0 0 18px rgba(56, 189, 248, 0.3);
-        }
-
-        .card-neon-green {
-            position: relative;
-            background: radial-gradient(circle at top, rgba(34, 197, 94, 0.24), rgba(6, 18, 10, 0.96) 75%);
-            border: 2.5px solid var(--green-neon);
-            border-radius: 16px;
-            padding: 22px 16px;
-            text-align: center;
-            text-decoration: none;
-            color: #ffffff;
-            box-shadow: 0 0 24px rgba(74, 222, 128, 0.5), inset 0 0 14px rgba(74, 222, 128, 0.2);
-            transition: transform 0.2s, box-shadow 0.2s;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            min-height: 155px;
-        }
-
-        .card-neon-green:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 0 32px rgba(74, 222, 128, 0.75), inset 0 0 18px rgba(74, 222, 128, 0.3);
-        }
-
-        .crown-top {
             position: absolute;
-            top: -17px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: var(--gold);
-            font-size: 1.45rem;
-            filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.7));
+            bottom: 15px;
+            width: 100%;
         }
 
-        .neon-plan-title {
-            font-size: 1.35rem;
-            font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 4px;
+        .dot {
+            cursor: pointer;
+            height: 10px;
+            width: 10px;
+            margin: 0 4px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            display: inline-block;
+            transition: 0.3s;
         }
 
-        .neon-plan-price {
-            font-size: 2.15rem;
-            font-weight: 900;
-            line-height: 1.05;
+        .dot.active {
+            background-color: var(--primary);
+            width: 25px;
+            border-radius: 10px;
         }
 
-        .card-neon-blue .neon-plan-price {
-            color: #7dd3fc;
+        .hero-checks {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(180px, 1fr));
+            gap: 15px;
+            max-width: 600px;
+            margin-bottom: 35px;
+            text-align: left;
         }
 
-        .card-neon-green .neon-plan-price {
-            color: #86efac;
+        @media (max-width: 600px) {
+            .hero-checks { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.1rem; }
+            header { padding: 12px 3%; }
+            .btn-header span { display: none; }
         }
 
-        .neon-plan-sub {
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             font-size: 0.95rem;
             font-weight: 600;
-            color: #e2e8f0;
-            margin-top: 2px;
         }
 
-        .side-perks {
-            list-style: none;
+        .check-item i { color: var(--accent); }
+
+        .hero-buttons {
             display: flex;
-            flex-direction: column;
-            gap: 12px;
-            padding-left: 6px;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
         }
 
-        .side-perks li {
+        .btn-primary {
+            background: var(--gradient);
+            color: #fff;
+            padding: 16px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 0.95rem;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 20px rgba(255, 31, 90, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 31, 90, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            padding: 16px 35px;
+            border-radius: 50px;
             font-weight: 700;
-            color: #ffffff;
+            font-size: 1rem;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            transition: 0.3s ease;
         }
 
-        .side-perks li i {
-            color: var(--green-neon);
-            font-size: 1.05rem;
+        .section-title {
+            text-align: center;
+            padding: 60px 5% 20px;
         }
 
-        /* DEMAIS PLANOS (3 MESES, 6 MESES, 1 ANO VIP) */
-        .extra-plans-grid {
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+        }
+
+        .section-title h2 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title p {
+            color: var(--text-secondary);
+        }
+
+        .benefits {
+            padding: 20px 5% 60px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
-        .extra-plan-card {
+        .benefit-card {
             background: var(--bg-card);
-            border: 1.5px solid rgba(74, 222, 128, 0.35);
+            border: 1px solid var(--border);
+            padding: 30px 20px;
             border-radius: 16px;
-            padding: 20px 18px;
+            text-align: center;
+        }
+
+        .benefit-card .icon-box {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .compatibility {
+            background: rgba(255, 255, 255, 0.01);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .device-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 40px auto 0;
+        }
+
+        .device-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .device-card i {
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .plans {
+            padding: 60px 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        /* ESTILO DOS CARTOES AJUSTADO AO MODELO 1 */
+        .plan-card {
+            background: #121318;
+            border: 1px solid #22242b;
+            border-radius: 20px;
+            padding: 28px 22px;
+            position: relative;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .extra-plan-card.vip {
-            border-color: var(--gold);
-            box-shadow: 0 0 20px rgba(250, 204, 21, 0.16);
+        .plan-card:hover {
+            transform: translateY(-5px);
         }
 
-        .eco-pill {
+        .plan-card.featured {
+            border: 2px solid var(--primary);
+            box-shadow: 0 10px 30px rgba(255, 31, 90, 0.25);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 5px 16px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            letter-spacing: 1px;
+        }
+
+        .badge-economia {
             display: inline-block;
-            background: rgba(74, 222, 128, 0.14);
-            color: var(--green-neon);
-            border: 1px solid rgba(74, 222, 128, 0.45);
-            font-size: 0.72rem;
+            background-color: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+            border: 1px solid #22c55e;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+
+        .plan-brand {
+            font-size: 0.75rem;
             font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 999px;
-            margin-bottom: 8px;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 2px;
         }
 
-        .extra-plan-name {
-            font-size: 1.3rem;
+        .plan-duration {
+            font-size: 1.8rem;
             font-weight: 800;
-            margin-bottom: 4px;
+            color: #ffffff;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            line-height: 1.1;
         }
 
-        .orig-strike {
+        .price-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        .price-original {
             text-decoration: line-through;
-            color: #94a3b8;
-            font-size: 0.85rem;
-        }
-
-        .extra-price {
-            font-size: 1.85rem;
-            font-weight: 900;
-            color: var(--green-neon);
-            margin: 2px 0 12px;
-        }
-
-        .extra-features {
-            list-style: none;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 16px;
-        }
-
-        .extra-features li {
-            margin-bottom: 5px;
-        }
-
-        .extra-features li span {
-            color: var(--green-neon);
-            font-weight: 700;
-            margin-right: 6px;
-        }
-
-        .btn-extra-plan {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 600;
             display: block;
-            text-align: center;
-            background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
-            color: #041208;
-            font-weight: 800;
+        }
+
+        .plan-price-main {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .plan-price-main span {
             font-size: 0.9rem;
-            padding: 10px 14px;
-            border-radius: 999px;
-            text-decoration: none;
-            transition: transform 0.2s;
+            color: var(--text-secondary);
+            font-weight: 500;
         }
 
-        .btn-extra-plan:hover {
-            transform: translateY(-2px);
+        .plan-list {
+            list-style: none;
+            margin-bottom: 25px;
+            padding: 0;
         }
 
-        /* DEPOIMENTOS E FAQ COMPACTOS */
-        .section-block {
-            max-width: 1040px;
-            margin: 0 auto;
-            padding: 32px 4%;
-        }
-
-        .section-block h2 {
-            font-size: 1.45rem;
-            font-weight: 800;
-            margin-bottom: 16px;
-        }
-
-        .section-block h2 span {
-            color: var(--green-neon);
-        }
-
-        .testimonials-row {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 16px;
-        }
-
-        .t-card {
-            background: var(--bg-card);
-            border: 1px solid rgba(74, 222, 128, 0.22);
-            border-radius: 14px;
-            padding: 18px;
-        }
-
-        .t-stars {
-            color: var(--gold);
-            font-size: 0.9rem;
-            margin-bottom: 8px;
-        }
-
-        .t-text {
-            font-size: 0.88rem;
-            color: #e2e8f0;
-            font-style: italic;
-            margin-bottom: 12px;
-        }
-
-        .t-author {
+        .plan-list li {
+            font-size: 14px;
+            color: #e4e4e7;
+            margin-bottom: 10px;
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
-        .t-author img {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border: 1.5px solid var(--green-neon);
+        .plan-list li .check-icon {
+            color: #22c55e;
+            font-weight: bold;
+            font-size: 14px;
         }
 
-        .t-author strong {
+        .btn-plan {
             display: block;
-            font-size: 0.88rem;
+            width: 100%;
+            text-align: center;
+            background: linear-gradient(90deg, #ff007a 0%, #7928ca 100%);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 15px;
+            padding: 14px 0;
+            border-radius: 25px;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            box-sizing: border-box;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            border: none;
         }
 
-        .t-author small {
-            color: var(--text-muted);
-            font-size: 0.75rem;
+        .btn-plan:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
         }
 
-        .faq-list {
+        /* DEPOIMENTOS */
+        .testimonials {
+            padding: 60px 5%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 25px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
         }
 
-        .faq-box {
+        .stars {
+            color: #ffb400;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: #e0e0e0;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 15px;
+        }
+
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            object-fit: cover;
+        }
+
+        .user-details h4 {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .user-details span {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            display: block;
+        }
+
+        .see-more-box {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        /* FAQ */
+        .faq {
+            padding: 60px 5% 80px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-accordion {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .faq-item {
             background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border);
             border-radius: 12px;
             overflow: hidden;
         }
 
-        .faq-q {
-            padding: 14px 16px;
+        .faq-question {
+            padding: 20px;
             font-weight: 700;
-            font-size: 0.92rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             cursor: pointer;
         }
 
-        .faq-a {
+        .faq-answer {
             max-height: 0;
             overflow: hidden;
-            padding: 0 16px;
-            font-size: 0.86rem;
-            color: var(--text-muted);
+            padding: 0 20px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
             transition: max-height 0.3s ease, padding 0.3s ease;
         }
 
-        .faq-box.active .faq-a {
-            max-height: 220px;
-            padding: 0 16px 14px;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        .faq-item.active .faq-answer {
+            max-height: 250px;
+            padding: 0 20px 20px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
         }
 
-        /* RODAPÉ COM FAIXA VERDE INCLINADA IGUAL À IMAGEM */
-        .footer-banner-wrap {
-            margin-top: 30px;
-            background: linear-gradient(180deg, rgba(3, 6, 4, 0) 0%, rgba(22, 163, 74, 0.25) 100%);
-            border-top: 2px solid var(--green-neon);
-            padding: 26px 4% 34px;
+        .cta-final {
+            background: radial-gradient(circle at bottom, rgba(255, 31, 90, 0.15) 0%, transparent 70%);
+            border-top: 1px solid var(--border);
             text-align: center;
+            padding: 60px 5%;
         }
 
-        .footer-slogan {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-top: 6px;
+        footer {
+            background: #040406;
+            border-top: 1px solid var(--border);
+            padding: 50px 5% 20px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
         }
 
-        .footer-links {
-            margin-top: 14px;
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 40px auto;
+        }
+
+        .footer-col h4 {
+            color: var(--text);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a { color: var(--text-secondary); text-decoration: none; transition: 0.3s; }
+        .footer-col ul li a:hover { color: var(--primary); }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+            font-size: 0.8rem;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--accent);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
             display: flex;
-            flex-wrap: wrap;
             justify-content: center;
-            gap: 18px;
-            font-size: 0.82rem;
-        }
-
-        .footer-links a {
-            color: var(--green-neon);
+            align-items: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            z-index: 1000;
             text-decoration: none;
         }
 
         .modal {
             display: none;
             position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.85);
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
             z-index: 2000;
-            align-items: center;
             justify-content: center;
-            padding: 16px;
+            align-items: center;
+            padding: 20px;
         }
 
-        .modal-box {
+        .modal-content {
             background: var(--bg-card);
-            border: 1px solid var(--green-neon);
-            border-radius: 14px;
-            padding: 24px;
-            max-width: 600px;
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 16px;
+            max-width: 650px;
             max-height: 80vh;
             overflow-y: auto;
             position: relative;
         }
 
-        .modal-close {
+        .close-modal {
             position: absolute;
-            top: 12px;
-            right: 16px;
-            font-size: 1.4rem;
+            top: 15px; right: 20px;
+            font-size: 1.5rem;
             cursor: pointer;
-            color: #fff;
+            color: var(--text-secondary);
         }
     </style>
 </head>
 <body>
 
-    <!-- TOPO -->
-    <header id="inicio">
-        <a href="#inicio" class="brand-logo">
-            <img src="logo.png" alt="PedriinCanais" onerror="this.style.display='none';">
-            <span class="brand-play-icon"><i class="fas fa-play"></i></span>
-            <span><span class="txt-pedriin">Pedriin</span><span class="txt-canais">Canais</span></span>
+    <header>
+        <a href="#" class="logo">
+            <img src="logo.png" alt="PedriinCanais" onerror="this.style.display='none'; document.getElementById('logo-text').style.display='block';">
+            <span id="logo-text" class="logo-fallback" style="display:none;">PedriinCanais</span>
         </a>
 
-        <ul class="nav-menu">
-            <li><a href="#inicio">Início</a></li>
-            <li><a href="#planos">Planos</a></li>
-            <li><a href="#canais">Canais</a></li>
-            <li><a href="#faq">Suporte</a></li>
-        </ul>
-
-        <div class="header-right">
-            <div class="currency-box">
-                <button class="currency-btn active" id="btnBRL" onclick="setCurrency('BRL')">BRL</button>
-                <button class="currency-btn" id="btnUSD" onclick="setCurrency('USD')">USD</button>
-                <button class="currency-btn" id="btnJPY" onclick="setCurrency('JPY')">JPY</button>
+        <div class="header-actions">
+            <div class="currency-switch">
+                <button class="currency-btn active" id="btnBRL" onclick="setCurrency('BRL')">🇧🇷 BRL</button>
+                <button class="currency-btn" id="btnUSD" onclick="setCurrency('USD')">🇺🇸 USD</button>
+                <button class="currency-btn" id="btnJPY" onclick="setCurrency('JPY')">🇯🇵 JPY</button>
             </div>
-            <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Vim%20pelo%20site%20pedriincanais.shop%20e%20quero%20o%20teste%20gr%C3%A1tis%20de%204%20horas." class="header-wa-btn" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                <i class="fab fa-whatsapp"></i>
+
+            <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Vim%20pelo%20site%20pedriincanais.shop%20e%20quero%20o%20teste%20gr%C3%A1tis%20de%204%20horas." class="btn-header" target="_blank">
+                <i class="fab fa-whatsapp"></i> <span>Teste Grátis</span>
             </a>
         </div>
     </header>
 
-    <!-- HERO -->
-    <section class="hero-section">
-        <div class="hero-inner">
-            <div>
-                <h1 class="hero-title">
-                    <span class="line-futebol">Futebol</span>
-                    <span class="line-aqui">é aqui!</span>
-                </h1>
-                <p class="hero-subtitle">Todos os campeonatos, com a melhor qualidade!</p>
+    <section class="hero">
+        <span class="badge-premium">🔴 100% Online e Seguro</span>
+        <h1>O MELHOR <span>IPTV</span> PARA SUA CASA</h1>
+        <p class="subtitle">Filmes, Séries, Canais Ao Vivo, Futebol, UFC, Fórmula 1 e muito mais sem travamentos!</p>
 
-                <ul class="hero-checklist">
-                    <li><i class="fas fa-check"></i> Filmes e Séries</li>
-                    <li><i class="fas fa-check"></i> Canais ao Vivo</li>
-                    <li><i class="fas fa-check"></i> Novelas e muito mais!</li>
+        <div class="slider-section">
+            <div class="slides" id="slidesContainer">
+                <div class="slide"><img src="slide1.jpg" alt="Grade de Conteúdos e Canais"></div>
+                <div class="slide"><img src="slide2.jpg" alt="Assista Tudo em um só lugar" loading="lazy"></div>
+                <div class="slide"><img src="slide3.png" alt="Categorias de Canais" loading="lazy"></div>
+                <div class="slide"><img src="slide4.jpg" alt="Futebol Europeu e Sul-Americano" loading="lazy"></div>
+                <div class="slide"><img src="slide5.jpg" alt="Atualização Mais Rápida do Streaming" loading="lazy"></div>
+            </div>
+            <button class="prev-btn" onclick="moveSlide(-1)" aria-label="Slide anterior">&#10094;</button>
+            <button class="next-btn" onclick="moveSlide(1)" aria-label="Próximo slide">&#10095;</button>
+            <div class="slider-dots">
+                <span class="dot active" onclick="currentSlide(0)"></span>
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+                <span class="dot" onclick="currentSlide(4)"></span>
+            </div>
+        </div>
+
+        <div class="hero-checks">
+            <div class="check-item"><i class="fas fa-check-circle"></i> Ativação em minutos</div>
+            <div class="check-item"><i class="fas fa-check-circle"></i> Compatível com todos os aparelhos</div>
+            <div class="check-item"><i class="fas fa-check-circle"></i> Suporte humanizado 24h</div>
+            <div class="check-item"><i class="fas fa-check-circle"></i> Qualidade SD, HD, FHD e 4K</div>
+        </div>
+
+        <div class="hero-buttons">
+            <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Vim%20pelo%20site%20pedriincanais.shop%20e%20quero%20o%20teste%20gr%C3%A1tis%20de%204%20horas." class="btn-primary" target="_blank">
+                <i class="fas fa-play"></i> SOLICITAR TESTE GRÁTIS
+            </a>
+            <a href="#planos" class="btn-secondary">VER PLANOS</a>
+        </div>
+    </section>
+
+    <section class="benefits-sec" id="beneficios">
+        <div class="section-title">
+            <h2>TUDO O QUE VOCÊ PRECISA EM <span>UM SÓ LUGAR</span></h2>
+            <p>A melhor experiência de entretenimento diretamente na sua tela.</p>
+        </div>
+        <div class="benefits">
+            <div class="benefit-card">
+                <div class="icon-box">🎬</div>
+                <h3>Filmes e Lançamentos</h3>
+                <p>Os maiores sucessos do cinema e das plataformas de streaming atualizados semanalmente.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="icon-box">📺</div>
+                <h3>Canais Ao Vivo</h3>
+                <p>Todos os canais abertos e fechados do Brasil e do mundo sem falhas.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="icon-box">⚽</div>
+                <h3>Futebol e Esportes</h3>
+                <p>Estaduais, Brasileirão, Champions League, UFC, F1 e muito mais em 4K.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="icon-box">🍿</div>
+                <h3>Séries Completas</h3>
+                <p>Temporadas completas e episódios novos disponibilizados rapidamente.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="compatibility" id="dispositivos">
+        <div class="section-title">
+            <h2>DISPOSITIVOS <span>COMPATÍVEIS</span></h2>
+            <p>Assista onde quiser, sem necessidade de equipamentos caros.</p>
+        </div>
+        <div class="device-grid">
+            <div class="device-card"><i class="fas fa-tv"></i>Smart TV</div>
+            <div class="device-card"><i class="fas fa-box-open"></i>TV Box</div>
+            <div class="device-card"><i class="fas fa-fire"></i>Fire TV Stick</div>
+            <div class="device-card"><i class="fas fa-mobile-alt"></i>Celular Android</div>
+            <div class="device-card"><i class="fab fa-apple"></i>iPhone / iPad</div>
+            <div class="device-card"><i class="fas fa-laptop"></i>Computador / PC</div>
+        </div>
+    </section>
+
+    <!-- PLANOS -->
+    <section class="plans" id="planos">
+        <div class="section-title">
+            <h2>NOSSOS <span>PLANOS</span></h2>
+            <p>Escolha o plano ideal para você e sua família.</p>
+        </div>
+        <div class="plans-grid">
+
+            <!-- PLANO 1 TELA MENSAL -->
+            <div class="plan-card">
+                <div>
+                    <div class="badge-economia" id="eco-p1">PLANO BASE</div>
+                    <div class="plan-brand">PLANO PEDRIINCANAIS</div>
+                    <div class="plan-duration">1 MÊS</div>
+
+                    <div class="price-label">POR APENAS:</div>
+                    <div class="plan-price-main" id="price-p1">R$ 35,00</div>
+
+                    <ul class="plan-list">
+                        <li><span class="check-icon">✓</span> Conteúdo Completo</li>
+                        <li><span class="check-icon">✓</span> Sem fidelidade</li>
+                        <li><span class="check-icon">✓</span> Assista em 1 tela</li>
+                        <li><span class="check-icon">✓</span> Canais Adultos (opcional)</li>
+                        <li><span class="check-icon">✓</span> + de 40 mil conteúdos</li>
+                        <li><span class="check-icon">✓</span> Qualidade SD/HD/FHD/4K</li>
+                        <li><span class="check-icon">✓</span> Assista na Smart TV</li>
+                        <li><span class="check-icon">✓</span> Assista no Smartphone</li>
+                        <li><span class="check-icon">✓</span> Assista na TV Box</li>
+                        <li><span class="check-icon">✓</span> Assista no computador</li>
+                    </ul>
+                </div>
+                <a id="link-p1" href="#" class="btn-plan" target="_blank" rel="noopener noreferrer">ASSINAR AGORA</a>
+            </div>
+
+            <!-- PLANO 2 TELAS MENSAL -->
+            <div class="plan-card">
+                <div>
+                    <div class="badge-economia" id="eco-p2">DUPLO ACESSO</div>
+                    <div class="plan-brand">PLANO PEDRIINCANAIS</div>
+                    <div class="plan-duration">1 MÊS (2 TELAS)</div>
+
+                    <div class="price-label">POR APENAS:</div>
+                    <div class="plan-price-main" id="price-p2">R$ 55,00</div>
+
+                    <ul class="plan-list">
+                        <li><span class="check-icon">✓</span> Conteúdo Completo</li>
+                        <li><span class="check-icon">✓</span> Sem fidelidade</li>
+                        <li><span class="check-icon">✓</span> Assista em 2 telas simultâneas</li>
+                        <li><span class="check-icon">✓</span> Canais Adultos (opcional)</li>
+                        <li><span class="check-icon">✓</span> + de 40 mil conteúdos</li>
+                        <li><span class="check-icon">✓</span> Qualidade SD/HD/FHD/4K</li>
+                        <li><span class="check-icon">✓</span> Assista na Smart TV</li>
+                        <li><span class="check-icon">✓</span> Assista no Smartphone</li>
+                        <li><span class="check-icon">✓</span> Assista na TV Box</li>
+                        <li><span class="check-icon">✓</span> Assista no computador</li>
+                    </ul>
+                </div>
+                <a id="link-p2" href="#" class="btn-plan" target="_blank" rel="noopener noreferrer">ASSINAR AGORA</a>
+            </div>
+
+            <!-- PLANO TRIMESTRAL -->
+            <div class="plan-card">
+                <div>
+                    <div class="badge-economia" id="eco-p3">Economize R$ 10,00</div>
+                    <div class="plan-brand">PLANO PEDRIINCANAIS</div>
+                    <div class="plan-duration">3 MESES</div>
+
+                    <div class="price-label">DE <span class="price-original" id="orig-p3">R$ 105,00</span> POR APENAS:</div>
+                    <div class="plan-price-main" id="price-p3">R$ 95,00</div>
+
+                    <ul class="plan-list">
+                        <li><span class="check-icon">✓</span> Conteúdo Completo</li>
+                        <li><span class="check-icon">✓</span> Sem fidelidade</li>
+                        <li><span class="check-icon">✓</span> Assista em 1 tela</li>
+                        <li><span class="check-icon">✓</span> Canais Adultos (opcional)</li>
+                        <li><span class="check-icon">✓</span> + de 40 mil conteúdos</li>
+                        <li><span class="check-icon">✓</span> Qualidade SD/HD/FHD/4K</li>
+                        <li><span class="check-icon">✓</span> Assista na Smart TV</li>
+                        <li><span class="check-icon">✓</span> Assista no Smartphone</li>
+                        <li><span class="check-icon">✓</span> Assista na TV Box</li>
+                        <li><span class="check-icon">✓</span> Assista no computador</li>
+                    </ul>
+                </div>
+                <a id="link-p3" href="#" class="btn-plan" target="_blank" rel="noopener noreferrer">ASSINAR AGORA</a>
+            </div>
+
+            <!-- PLANO SEMESTRAL -->
+            <div class="plan-card">
+                <div>
+                    <div class="badge-economia" id="eco-p4">Economize R$ 50,00</div>
+                    <div class="plan-brand">PLANO PEDRIINCANAIS</div>
+                    <div class="plan-duration">6 MESES</div>
+
+                    <div class="price-label">DE <span class="price-original" id="orig-p4">R$ 210,00</span> POR APENAS:</div>
+                    <div class="plan-price-main" id="price-p4">R$ 160,00</div>
+
+                    <ul class="plan-list">
+                        <li><span class="check-icon">✓</span> Conteúdo Completo</li>
+                        <li><span class="check-icon">✓</span> Sem fidelidade</li>
+                        <li><span class="check-icon">✓</span> Canais Adultos (opcional)</li>
+                        <li><span class="check-icon">✓</span> + de 40 mil conteúdos</li>
+                        <li><span class="check-icon">✓</span> Qualidade SD/HD/FHD/4K</li>
+                        <li><span class="check-icon">✓</span> Assista na Smart TV</li>
+                        <li><span class="check-icon">✓</span> Assista no Smartphone</li>
+                        <li><span class="check-icon">✓</span> Assista na TV Box</li>
+                        <li><span class="check-icon">✓</span> Assista no computador</li>
+                    </ul>
+                </div>
+                <a id="link-p4" href="#" class="btn-plan" target="_blank" rel="noopener noreferrer">ASSINAR AGORA</a>
+            </div>
+
+            <!-- PLANO ANUAL VIP -->
+            <div class="plan-card featured">
+                <span class="plan-badge">👑 O MAIS VENDIDO</span>
+                <div>
+                    <div class="badge-economia" id="eco-p5" style="margin-top: 10px;">Economize R$ 170,00</div>
+                    <div class="plan-brand">PLANO PEDRIINCANAIS</div>
+                    <div class="plan-duration">1 ANO VIP</div>
+
+                    <div class="price-label">DE <span class="price-original" id="orig-p5">R$ 420,00</span> POR APENAS:</div>
+                    <div class="plan-price-main" id="price-p5">R$ 250,00</div>
+
+                    <ul class="plan-list">
+                        <li><span class="check-icon">✓</span> Conteúdo Completo VIP</li>
+                        <li><span class="check-icon">✓</span> Sem fidelidade</li>
+                        <li><span class="check-icon">✓</span> Canais Adultos (opcional)</li>
+                        <li><span class="check-icon">✓</span> + de 40 mil conteúdos</li>
+                        <li><span class="check-icon">✓</span> Qualidade SD/HD/FHD/4K</li>
+                        <li><span class="check-icon">✓</span> Assista na Smart TV</li>
+                        <li><span class="check-icon">✓</span> Assista no Smartphone</li>
+                        <li><span class="check-icon">✓</span> Assista na TV Box</li>
+                        <li><span class="check-icon">✓</span> Assista no computador</li>
+                    </ul>
+                </div>
+                <a id="link-p5" href="#" class="btn-plan" target="_blank" rel="noopener noreferrer">ASSINAR AGORA</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS EM DESTAQUE -->
+    <section class="testimonials" id="depoimentos">
+        <div class="section-title">
+            <h2>AVALIAÇÕES DOS <span>NOSSOS CLIENTES</span></h2>
+            <p>Veja o que quem já usa o PedriinCanais fala sobre o nosso serviço!</p>
+        </div>
+
+        <div class="testimonial-grid" id="testimonialGrid">
+            <p style="text-align:center; color:var(--text-secondary); grid-column: 1/-1;">Carregando depoimentos...</p>
+        </div>
+
+        <div class="see-more-box">
+            <a href="comentarios.html" class="btn-secondary" style="display: inline-flex; align-items: center; gap: 10px;">
+                <i class="fas fa-comments"></i> Ver Todas as Avaliações / Deixar um Comentário
+            </a>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <div class="section-title">
+            <h2>TUDO O QUE VOCÊ <span>PRECISA SABER</span></h2>
+            <p>Ainda com dúvidas? Fale conosco no WhatsApp que respondemos na hora.</p>
+        </div>
+
+        <div class="faq-accordion">
+            <div class="faq-item">
+                <div class="faq-question">Como funciona o serviço IPTV da PedriinCanais? <i class="fas fa-plus"></i></div>
+                <div class="faq-answer">O IPTV transmite os sinais de TV e streamings via internet diretamente para o seu aparelho (Smart TV, Celular, TV Box, Fire Stick ou PC) sem necessidade de antenas.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Quais dispositivos são compatíveis? <i class="fas fa-plus"></i></div>
+                <div class="faq-answer">É compatível com Smart TVs (Samsung, LG, TCL, Android TV), TV Box, Chromecast, Fire TV Stick, celulares Android/iOS e Computadores.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Funciona normalmente no Japão? <i class="fas fa-plus"></i></div>
+                <div class="faq-answer">Sim! Nosso sistema possui rotas otimizadas internacionais que funcionam com alta qualidade e sem travamentos no Japão e em qualquer lugar do mundo.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Posso testar antes de assinar? <i class="fas fa-plus"></i></div>
+                <div class="faq-answer">Com certeza! Disponibilizamos um teste grátis de 4 horas para você experimentar toda a nossa grade de conteúdo sem compromisso.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Como é feito o pagamento? <i class="fas fa-plus"></i></div>
+                <div class="faq-answer">Aceitamos PIX, Cartões de Crédito e Cartões Internacionais. Para clientes no Japão, facilitamos o pagamento via PIX ou Cartão.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">O sinal costuma cair ou travar? <i class="fas fa-plus"></i></div>
+                <div class="faq-answer">Utilizamos servidores de alta performance com sistema anti-trava ativado, garantindo estabilidade máxima em jogos ao vivo e horários de pico.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-final">
+        <h2>AINDA TEM DÚVIDAS?</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 25px;">Chame nossa equipe no WhatsApp para tirar qualquer dúvida na hora!</p>
+        <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Ainda%20tenho%20algumas%20d%C3%BAvidas%20sobre%20o%20servi%C3%A7o." class="btn-primary" style="display:inline-flex;" target="_blank">
+            <i class="fab fa-whatsapp"></i> FALE CONOSCO NO WHATSAPP
+        </a>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4 style="color:var(--primary)">PEDRIINCANAIS</h4>
+                <p>O melhor serviço de entretenimento online do Brasil e do Japão. Qualidade, estabilidade e suporte 24 horas.</p>
+            </div>
+            <div class="footer-col">
+                <h4>NAVEGAR</h4>
+                <ul>
+                    <li><a href="#beneficios">Benefícios</a></li>
+                    <li><a href="#dispositivos">Dispositivos</a></li>
+                    <li><a href="#planos">Planos</a></li>
+                    <li><a href="comentarios.html">Comentários</a></li>
+                    <li><a href="#faq">FAQ</a></li>
                 </ul>
-
-                <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Vim%20pelo%20site%20pedriincanais.shop%20e%20quero%20o%20teste%20gr%C3%A1tis%20de%204%20horas." class="btn-pill-green" target="_blank" rel="noopener noreferrer">
-                    <span class="play-circle"><i class="fas fa-play"></i></span>
-                    <span>Teste Grátis por 4 Horas</span>
-                    <span class="arrow-right">&gt;</span>
-                </a>
             </div>
-
-            <div class="hero-showcase">
-                <div class="slides-track" id="slidesTrack">
-                    <img src="slide4.jpg" alt="Futebol Ao Vivo">
-                    <img src="slide1.jpg" alt="Grade de Conteúdos" loading="lazy">
-                    <img src="slide2.jpg" alt="Filmes e Séries" loading="lazy">
-                    <img src="slide3.png" alt="Canais Ao Vivo" loading="lazy">
-                    <img src="slide5.jpg" alt="Qualidade HD e 4K" loading="lazy">
-                </div>
-                <button class="slide-nav prev" onclick="moveSlide(-1)" aria-label="Anterior">&#10094;</button>
-                <button class="slide-nav next" onclick="moveSlide(1)" aria-label="Próximo">&#10095;</button>
+            <div class="footer-col">
+                <h4>LEGAL</h4>
+                <ul>
+                    <li><a href="javascript:void(0)" onclick="openModal('termos')">Termos de Uso</a></li>
+                    <li><a href="javascript:void(0)" onclick="openModal('privacidade')">Política de Privacidade</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>FALE CONOSCO</h4>
+                <p><i class="fab fa-whatsapp" style="color:var(--accent)"></i> (11) 98253-9475</p>
+                <p style="margin-top: 10px;">Atendimento Diário das 08h às 00h</p>
             </div>
         </div>
-
-        <!-- FAIXA DE 5 CATEGORIAS IGUAL À IMAGEM -->
-        <div class="categories-wrap" id="canais">
-            <div class="categories-row">
-                <div class="cat-box"><i class="fas fa-futbol"></i><span>Esportes</span></div>
-                <div class="cat-box"><i class="fas fa-film"></i><span>Filmes</span></div>
-                <div class="cat-box"><i class="fas fa-tv"></i><span>Séries</span></div>
-                <div class="cat-box"><i class="fas fa-satellite-dish"></i><span>Canais</span></div>
-                <div class="cat-box"><i class="fas fa-star"></i><span>Novelas</span></div>
-            </div>
+        <div class="footer-bottom">
+            <p>&copy; 2019 PedriinCanais - Todos os direitos reservados.</p>
         </div>
-    </section>
-
-    <!-- PLANOS ESPECIAIS -->
-    <section class="plans-section" id="planos">
-        <h2 class="plans-heading">Planos Especiais</h2>
-
-        <!-- 2 CARDS PRINCIPAIS (AZUL 1 TELA + VERDE 2 TELAS COM COROA) + BENEFÍCIOS LATERAIS -->
-        <div class="featured-two-plans">
-            <a id="link-p1" href="#" class="card-neon-blue" target="_blank" rel="noopener noreferrer">
-                <div class="neon-plan-title">1 Tela</div>
-                <div class="neon-plan-price" id="price-p1">R$ 35,00</div>
-                <div class="neon-plan-sub">/mês</div>
-            </a>
-
-            <a id="link-p2" href="#" class="card-neon-green" target="_blank" rel="noopener noreferrer">
-                <span class="crown-top"><i class="fas fa-crown"></i></span>
-                <div class="neon-plan-title">2 Telas</div>
-                <div class="neon-plan-price" id="price-p2">R$ 55,00</div>
-                <div class="neon-plan-sub">/mês</div>
-            </a>
-
-            <ul class="side-perks">
-                <li><i class="fas fa-check"></i> Qualidade em FHD/4K</li>
-                <li><i class="fas fa-check"></i> Estabilidade Garantida</li>
-                <li><i class="fas fa-check"></i> Suporte 24h</li>
-            </ul>
-        </div>
-
-        <!-- DEMAIS PLANOS (3 MESES, 6 MESES, 1 ANO VIP) -->
-        <div class="extra-plans-grid">
-            <div class="extra-plan-card">
-                <div>
-                    <span class="eco-pill" id="eco-p3">Economize R$ 10,00</span>
-                    <div class="extra-plan-name">3 Meses (1 Tela)</div>
-                    <div>De <span class="orig-strike" id="orig-p3">R$ 105,00</span> por:</div>
-                    <div class="extra-price" id="price-p3">R$ 95,00</div>
-                    <ul class="extra-features">
-                        <li><span>✓</span> + de 40 mil conteúdos</li>
-                        <li><span>✓</span> Qualidade SD/HD/FHD/4K</li>
-                        <li><span>✓</span> Smart TV, Celular, TV Box e PC</li>
-                    </ul>
-                </div>
-                <a id="link-p3" href="#" class="btn-extra-plan" target="_blank" rel="noopener noreferrer">ASSINAR TRIMESTRAL</a>
-            </div>
-
-            <div class="extra-plan-card">
-                <div>
-                    <span class="eco-pill" id="eco-p4">Economize R$ 50,00</span>
-                    <div class="extra-plan-name">6 Meses</div>
-                    <div>De <span class="orig-strike" id="orig-p4">R$ 210,00</span> por:</div>
-                    <div class="extra-price" id="price-p4">R$ 160,00</div>
-                    <ul class="extra-features">
-                        <li><span>✓</span> + de 40 mil conteúdos</li>
-                        <li><span>✓</span> Qualidade SD/HD/FHD/4K</li>
-                        <li><span>✓</span> Smart TV, Celular, TV Box e PC</li>
-                    </ul>
-                </div>
-                <a id="link-p4" href="#" class="btn-extra-plan" target="_blank" rel="noopener noreferrer">ASSINAR SEMESTRAL</a>
-            </div>
-
-            <div class="extra-plan-card vip">
-                <div>
-                    <span class="eco-pill" id="eco-p5">Economize R$ 170,00</span>
-                    <div class="extra-plan-name">1 Ano VIP</div>
-                    <div>De <span class="orig-strike" id="orig-p5">R$ 420,00</span> por:</div>
-                    <div class="extra-price" id="price-p5">R$ 250,00</div>
-                    <ul class="extra-features">
-                        <li><span>✓</span> Conteúdo Completo VIP</li>
-                        <li><span>✓</span> + de 40 mil conteúdos</li>
-                        <li><span>✓</span> Qualidade SD/HD/FHD/4K</li>
-                    </ul>
-                </div>
-                <a id="link-p5" href="#" class="btn-extra-plan" target="_blank" rel="noopener noreferrer">ASSINAR ANUAL VIP</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- DEPOIMENTOS -->
-    <section class="section-block" id="depoimentos">
-        <h2>Avaliações dos <span>Clientes</span></h2>
-        <div class="testimonials-row" id="testimonialGrid">
-            <p style="color: var(--text-muted);">Carregando avaliações...</p>
-        </div>
-        <div style="margin-top: 16px;">
-            <a href="comentarios.html" style="color: var(--green-neon); font-weight: 700; font-size: 0.9rem; text-decoration: none;">
-                Ver todas as avaliações / deixar comentário &rarr;
-            </a>
-        </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section-block" id="faq">
-        <h2>Dúvidas <span>Frequentes</span></h2>
-        <div class="faq-list">
-            <div class="faq-box">
-                <div class="faq-q">Como funciona o serviço IPTV da PedriinCanais? <i class="fas fa-plus"></i></div>
-                <div class="faq-a">Transmite canais ao vivo, filmes, séries e esportes via internet diretamente na sua Smart TV, TV Box, celular ou computador, sem antena.</div>
-            </div>
-            <div class="faq-box">
-                <div class="faq-q">Funciona no Brasil e no Japão? <i class="fas fa-plus"></i></div>
-                <div class="faq-a">Sim! Possui rotas otimizadas para estabilidade no Brasil, no Japão e em outras regiões.</div>
-            </div>
-            <div class="faq-box">
-                <div class="faq-q">Como pedir o teste grátis de 4 horas? <i class="fas fa-plus"></i></div>
-                <div class="faq-a">Basta clicar no botão "Teste Grátis por 4 Horas" ou no ícone do WhatsApp para falar com o atendimento.</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- RODAPÉ IGUAL AO ESTILO DA IMAGEM -->
-    <footer class="footer-banner-wrap">
-        <div class="brand-logo" style="justify-content: center;">
-            <span class="brand-play-icon"><i class="fas fa-play"></i></span>
-            <span><span class="txt-pedriin">Pedriin</span><span class="txt-canais">Canais</span></span>
-        </div>
-        <p class="footer-slogan">Sua diversão em primeiro lugar!</p>
-        <div class="footer-links">
-            <a href="javascript:void(0)" onclick="openModal('termos')">Termos de Uso</a>
-            <a href="javascript:void(0)" onclick="openModal('privacidade')">Política de Privacidade</a>
-            <a href="https://wa.me/5511982539475" target="_blank" rel="noopener noreferrer">WhatsApp (11) 98253-9475</a>
-        </div>
-        <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 12px;">&copy; 2026 PedriinCanais - Todos os direitos reservados.</p>
     </footer>
 
+    <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20o%20teste%20gr%C3%A1tis." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
     <div class="modal" id="modalLegal">
-        <div class="modal-box">
-            <span class="modal-close" onclick="closeModal()">&times;</span>
-            <div id="modalContentText"></div>
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="modalText"></div>
         </div>
     </div>
 
@@ -975,26 +1109,27 @@
         const SUPABASE_URL = 'https://yitfwkgfswzmugzrhhbw.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlpdGZ3a2dmc3d6bXVnenJoaGJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkyMzQ4MDIsImV4cCI6MjEwNDgxMDgwMn0.VGpXA6hC2wiWa1pdI8udTVt2ahMQRKLdKHBbCmmRb3M';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
         const WHATSAPP_BASE_URL = "https://wa.me/5511982539475?text=";
 
         const plansData = {
             BRL: {
-                p1: { planoNome: "1 Mês (1 Tela)", price: "R$ 35,00", orig: "", eco: "" },
-                p2: { planoNome: "1 Mês (2 Telas)", price: "R$ 55,00", orig: "", eco: "" },
+                p1: { planoNome: "1 Mês (1 Tela)", price: "R$ 35,00", orig: "", eco: "PLANO BASE" },
+                p2: { planoNome: "1 Mês (2 Telas)", price: "R$ 55,00", orig: "", eco: "DUPLO ACESSO" },
                 p3: { planoNome: "3 Meses", price: "R$ 95,00", orig: "R$ 105,00", eco: "Economize R$ 10,00" },
                 p4: { planoNome: "6 Meses", price: "R$ 160,00", orig: "R$ 210,00", eco: "Economize R$ 50,00" },
                 p5: { planoNome: "1 Ano VIP", price: "R$ 250,00", orig: "R$ 420,00", eco: "Economize R$ 170,00" }
             },
             USD: {
-                p1: { planoNome: "1 Mês (1 Tela)", price: "$ 35,00", orig: "", eco: "" },
-                p2: { planoNome: "1 Mês (2 Telas)", price: "$ 55,00", orig: "", eco: "" },
+                p1: { planoNome: "1 Mês (1 Tela)", price: "$ 35,00", orig: "", eco: "PLANO BASE" },
+                p2: { planoNome: "1 Mês (2 Telas)", price: "$ 55,00", orig: "", eco: "DUPLO ACESSO" },
                 p3: { planoNome: "3 Meses", price: "$ 95,00", orig: "$ 105,00", eco: "Economize $ 10,00" },
                 p4: { planoNome: "6 Meses", price: "$ 160,00", orig: "$ 210,00", eco: "Economize $ 50,00" },
                 p5: { planoNome: "1 Ano VIP", price: "$ 250,00", orig: "$ 420,00", eco: "Economize $ 170,00" }
             },
             JPY: {
-                p1: { planoNome: "1 Mês (1 Tela)", price: "¥ 3.000", orig: "", eco: "" },
-                p2: { planoNome: "1 Mês (2 Telas)", price: "¥ 4.000", orig: "", eco: "" },
+                p1: { planoNome: "1 Mês (1 Tela)", price: "¥ 3.000", orig: "", eco: "PLANO BASE" },
+                p2: { planoNome: "1 Mês (2 Telas)", price: "¥ 4.000", orig: "", eco: "DUPLO ACESSO" },
                 p3: { planoNome: "3 Meses", price: "¥ 6.500", orig: "¥ 9.000", eco: "Economize ¥ 2.500" },
                 p4: { planoNome: "6 Meses", price: "¥ 10.000", orig: "¥ 18.000", eco: "Economize ¥ 8.000" },
                 p5: { planoNome: "1 Ano VIP", price: "¥ 15.000", orig: "¥ 36.000", eco: "Economize ¥ 21.000" }
@@ -1002,7 +1137,7 @@
         };
 
         function buildWhatsAppLink(planoNome, price) {
-            const msg = [
+            const mensagem = [
                 "Olá! Vim pelo site pedriincanais.shop.",
                 "",
                 `📌 *Plano escolhido:* ${planoNome}`,
@@ -1010,7 +1145,8 @@
                 "",
                 "Gostaria de assinar e tirar minhas dúvidas!"
             ].join("\n");
-            return `${WHATSAPP_BASE_URL}${encodeURIComponent(msg)}`;
+
+            return `${WHATSAPP_BASE_URL}${encodeURIComponent(mensagem)}`;
         }
 
         function setCurrency(currency) {
@@ -1019,89 +1155,146 @@
             document.getElementById('btnJPY').classList.toggle('active', currency === 'JPY');
 
             const data = plansData[currency];
+
             for (let i = 1; i <= 5; i++) {
-                const item = data[`p${i}`];
-                const priceEl = document.getElementById(`price-p${i}`);
-                const linkEl = document.getElementById(`link-p${i}`);
-                if (priceEl) priceEl.innerText = item.price;
-                if (linkEl) linkEl.href = buildWhatsAppLink(item.planoNome, item.price);
+                const key = `p${i}`;
+                const item = data[key];
 
-                const ecoEl = document.getElementById(`eco-p${i}`);
-                if (ecoEl && item.eco) ecoEl.innerText = item.eco;
+                document.getElementById(`price-p${i}`).innerText = item.price;
+                document.getElementById(`link-p${i}`).href = buildWhatsAppLink(item.planoNome, item.price);
 
-                const origEl = document.getElementById(`orig-p${i}`);
-                if (origEl && item.orig) origEl.innerText = item.orig;
+                const ecoElem = document.getElementById(`eco-p${i}`);
+                if (ecoElem) ecoElem.innerText = item.eco;
+
+                const origElem = document.getElementById(`orig-p${i}`);
+                if (origElem) origElem.innerText = item.orig;
             }
         }
 
         setCurrency('BRL');
 
-        // Slider
-        let slideIdx = 0;
-        const track = document.getElementById('slidesTrack');
-        const totalSlides = track ? track.children.length : 0;
+        // Lógica do Slider
+        let slideIndex = 0;
+        const slides = document.getElementById('slidesContainer');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = 5;
+        let autoSlideInterval = setInterval(() => { moveSlide(1); }, 4000);
 
-        function moveSlide(step) {
-            if (!totalSlides) return;
-            slideIdx = (slideIdx + step + totalSlides) % totalSlides;
-            track.style.transform = `translateX(-${slideIdx * 100}%)`;
+        function showSlide(index) {
+            if (index >= totalSlides) slideIndex = 0;
+            if (index < 0) slideIndex = totalSlides - 1;
+            slides.style.transform = `translateX(-${slideIndex * 100}%)`;
+            dots.forEach(dot => dot.classList.remove('active'));
+            if (dots[slideIndex]) dots[slideIndex].classList.add('active');
         }
 
-        setInterval(() => moveSlide(1), 4500);
+        function moveSlide(step) {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = setInterval(() => { moveSlide(1); }, 4000);
+            slideIndex += step;
+            showSlide(slideIndex);
+        }
 
-        // Depoimentos Supabase
-        document.addEventListener('DOMContentLoaded', async () => {
+        function currentSlide(index) {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = setInterval(() => { moveSlide(1); }, 4000);
+            slideIndex = index;
+            showSlide(slideIndex);
+        }
+
+        document.addEventListener('DOMContentLoaded', carregarFeedbacksDestaque);
+
+        async function carregarFeedbacksDestaque() {
             const grid = document.getElementById('testimonialGrid');
-            const { data, error } = await supabaseClient
+
+            const { data: depoimentos, error } = await supabaseClient
                 .from('depoimentos')
                 .select('*')
                 .order('created_at', { ascending: false })
                 .limit(3);
 
-            if (error || !data || data.length === 0) {
-                grid.innerHTML = '<p style="color: var(--text-muted);">Confira as avaliações dos clientes na página de comentários.</p>';
+            if (error || !depoimentos || depoimentos.length === 0) {
+                grid.innerHTML = '<p style="text-align:center; color:var(--text-secondary); grid-column: 1/-1;">Confira a opinião dos nossos clientes na nossa área dedicada!</p>';
                 return;
             }
 
-            grid.innerHTML = data.map(item => {
-                const stars = '<i class="fas fa-star"></i>'.repeat(Number(item.estrelas) || 5);
+            grid.innerHTML = depoimentos.map(item => {
+                let starsHtml = '';
+                for (let i = 0; i < item.estrelas; i++) { starsHtml += '<i class="fas fa-star"></i>'; }
+
                 return `
-                    <div class="t-card">
-                        <div class="t-stars">${stars}</div>
-                        <p class="t-text">"${item.texto}"</p>
-                        <div class="t-author">
-                            <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(item.nome)}&background=16a34a&color=fff" alt="${item.nome}">
-                            <div>
-                                <strong>${item.nome}</strong>
-                                <small>${item.local || ''}</small>
+                    <div class="testimonial-card">
+                        <div>
+                            <div class="stars">${starsHtml}</div>
+                            <p class="testimonial-text">"${item.texto}"</p>
+                        </div>
+                        <div class="user-info">
+                            <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(item.nome)}&background=ff1f5a&color=fff" alt="${item.nome}" class="user-avatar">
+                            <div class="user-details">
+                                <h4>${item.nome}</h4>
+                                <span>${item.local}</span>
                             </div>
                         </div>
                     </div>
                 `;
             }).join('');
-        });
+        }
 
-        // FAQ
-        document.querySelectorAll('.faq-box').forEach(box => {
-            box.querySelector('.faq-q').addEventListener('click', () => {
-                box.classList.toggle('active');
+        // Lógica da Acordeão do FAQ
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(i => {
+                    i.classList.remove('active');
+                    const icon = i.querySelector('.faq-question i');
+                    if (icon) { icon.classList.remove('fa-minus'); icon.classList.add('fa-plus'); }
+                });
+                if (!isActive) {
+                    item.classList.add('active');
+                    const currentIcon = item.querySelector('.faq-question i');
+                    if (currentIcon) { currentIcon.classList.remove('fa-plus'); currentIcon.classList.add('fa-minus'); }
+                }
             });
         });
 
+        // Modais de Termos e Privacidade
         function openModal(type) {
             const modal = document.getElementById('modalLegal');
-            const content = document.getElementById('modalContentText');
-            if (type === 'privacidade') {
-                content.innerHTML = `<h3 style="color:var(--green-neon);margin-bottom:10px;">Política de Privacidade</h3><p style="font-size:0.88rem;color:#cbd5e1;">Coletamos apenas informações necessárias para ativação e suporte via WhatsApp, em conformidade com a LGPD.</p>`;
+            const modalText = document.getElementById('modalText');
+
+            if(type === 'privacidade') {
+                modalText.innerHTML = `
+                    <h2 style="margin-bottom:15px; color:var(--primary);">Política de Privacidade</h2>
+                    <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:15px;">Última atualização: 12/09/2026</p>
+                    <p>Esta página é mantida pela <strong>PedriinCanais</strong> para explicar de forma transparente como protegemos seus dados seguindo a Lei Geral de Proteção de Dados (LGPD).</p>
+                    <br>
+                    <h4>1. Dados que coletamos</h4>
+                    <p>Coletamos apenas informações básicas necessárias para prestação do serviço (Nome e WhatsApp para suporte técnico e ativação).</p>
+                    <br>
+                    <h4>2. Uso de Dados</h4>
+                    <p>Seus dados são utilizados estritamente para ativação de contas e fornecimento de suporte direto no WhatsApp.</p>
+                `;
             } else {
-                content.innerHTML = `<h3 style="color:var(--green-neon);margin-bottom:10px;">Termos de Uso</h3><p style="font-size:0.88rem;color:#cbd5e1;">Ao utilizar o serviço, o usuário concorda com o uso em dispositivos e conexões compatíveis.</p>`;
+                modalText.innerHTML = `
+                    <h2 style="margin-bottom:15px; color:var(--primary);">Termos de Uso</h2>
+                    <p>Ao contratar nossos serviços, você concorda com o uso de nossos aplicativos e conexões de internet compatíveis para visualização de mídias online.</p>
+                `;
             }
             modal.style.display = 'flex';
         }
 
-        function closeModal() {
-            document.getElementById('modalLegal').style.display = 'none';
-        }
+        function closeModal() { document.getElementById('modalLegal').style.display = 'none'; }
+
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('modalLegal');
+            if (event.target === modal) { closeModal(); }
+        });
+
+        window.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') { closeModal(); }
+        });
     </script>
 </body>
 </html>
