@@ -3,24 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PedriinCanais - IPTV Premium | Especial de Natal</title>
+    <title>PedriinCanais - IPTV Premium | Entretenimento Sem Limites</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
-            --bg-dark: #090b10;
-            --bg-card: #12151e;
-            --primary: #e62e4d;
-            --secondary: #d4af37;
-            --pine: #198754;
-            --accent: #25d366;
-            --gold-soft: #ffd166;
+            --bg-dark: #050a07;
+            --bg-card: #0c1510;
+            --primary: #22c55e;
+            --secondary: #10b981;
+            --lime: #84cc16;
+            --gold: #facc15;
+            --whatsapp: #25d366;
             --text: #ffffff;
-            --text-secondary: #b4bacb;
-            --gradient: linear-gradient(135deg, #d91e36 0%, #f59e0b 55%, #b91c1c 100%);
-            --btn-gradient: linear-gradient(90deg, #dc2626 0%, #eab308 50%, #dc2626 100%);
-            --border: rgba(255, 209, 102, 0.14);
+            --text-secondary: #a7b8ae;
+            --gradient: linear-gradient(135deg, #16a34a 0%, #22c55e 55%, #84cc16 100%);
+            --border: rgba(34, 197, 94, 0.22);
         }
 
         * {
@@ -34,72 +33,26 @@
         body {
             background-color: var(--bg-dark);
             background-image:
-                radial-gradient(circle at 15% 12%, rgba(220, 38, 38, 0.18) 0%, transparent 42%),
-                radial-gradient(circle at 85% 18%, rgba(245, 158, 11, 0.16) 0%, transparent 40%),
-                radial-gradient(circle at 50% 62%, rgba(25, 135, 84, 0.10) 0%, transparent 55%),
-                linear-gradient(180deg, #090b10 0%, #0d1018 45%, #080a0f 100%);
+                radial-gradient(circle at 50% 6%, rgba(34, 197, 94, 0.24) 0%, transparent 45%),
+                radial-gradient(circle at 12% 35%, rgba(16, 185, 129, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 88% 72%, rgba(132, 204, 22, 0.12) 0%, transparent 45%),
+                linear-gradient(180deg, #050a07 0%, #07110b 50%, #040806 100%);
             color: var(--text);
             line-height: 1.6;
             overflow-x: hidden;
-            position: relative;
         }
 
-        /* NEVE SUAVE NO FUNDO */
-        .snow-layer {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 5;
-            overflow: hidden;
+        @keyframes btnSweep {
+            0% { left: -80%; }
+            45%, 100% { left: 135%; }
         }
 
-        .snowflake {
-            position: absolute;
-            top: -20px;
-            color: rgba(255, 255, 255, 0.72);
-            text-shadow: 0 0 8px rgba(255, 223, 145, 0.45);
-            user-select: none;
-            animation-name: snowfall;
-            animation-timing-function: linear;
-            animation-iteration-count: infinite;
-        }
-
-        @keyframes snowfall {
-            0% {
-                transform: translateY(-20px) translateX(0) rotate(0deg);
-                opacity: 0;
-            }
-            12% {
-                opacity: 0.85;
-            }
-            88% {
-                opacity: 0.85;
-            }
-            100% {
-                transform: translateY(105vh) translateX(28px) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        /* BRILHO DESLIZANTE NOS BOTÕES */
-        @keyframes shineSweep {
-            0% {
-                left: -75%;
-            }
-            45%, 100% {
-                left: 130%;
-            }
-        }
-
-        @keyframes festivePulse {
+        @keyframes pulseGreen {
             0%, 100% {
-                box-shadow: 0 6px 22px rgba(220, 38, 38, 0.35), 0 0 0 0 rgba(250, 204, 21, 0.35);
+                box-shadow: 0 6px 24px rgba(34, 197, 94, 0.35), 0 0 0 0 rgba(132, 204, 22, 0.4);
             }
             50% {
-                box-shadow: 0 8px 28px rgba(245, 158, 11, 0.45), 0 0 0 6px rgba(250, 204, 21, 0);
+                box-shadow: 0 8px 30px rgba(34, 197, 94, 0.52), 0 0 0 7px rgba(132, 204, 22, 0);
             }
         }
 
@@ -112,44 +65,79 @@
             content: "";
             position: absolute;
             top: -20%;
-            left: -75%;
+            left: -80%;
             width: 45%;
             height: 140%;
-            background: linear-gradient(
-                90deg,
-                transparent,
-                rgba(255, 255, 255, 0.35),
-                transparent
-            );
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
             transform: skewX(-22deg);
-            animation: shineSweep 3.4s ease-in-out infinite;
+            animation: btnSweep 3.2s ease-in-out infinite;
             pointer-events: none;
         }
 
-        header, section, footer, .whatsapp-float, .modal {
-            position: relative;
-            z-index: 10;
-        }
-
+        /* TOPO */
         header {
-            position: fixed;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 5%;
-            background: rgba(9, 11, 16, 0.92);
+            padding: 12px 5%;
+            background: rgba(5, 10, 7, 0.92);
             backdrop-filter: blur(12px);
+            position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
             border-bottom: 1px solid var(--border);
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo img {
+            max-height: 76px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-fallback {
+            font-size: 1.35rem;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 22px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
         }
 
         .header-actions {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .currency-switch {
@@ -164,100 +152,88 @@
             background: transparent;
             border: none;
             color: var(--text-secondary);
-            padding: 6px 12px;
+            padding: 6px 11px;
             border-radius: 50px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            transition: 0.3s;
+            transition: 0.25s;
         }
 
         .currency-btn.active {
             background: var(--gradient);
-            color: white;
-            box-shadow: 0 2px 12px rgba(230, 46, 77, 0.4);
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-        }
-
-        .logo img {
-            max-height: 85px;
-            width: auto;
-            display: block;
-            object-fit: contain;
-            transition: transform 0.3s ease;
-        }
-
-        .logo img:hover {
-            transform: scale(1.05);
-        }
-
-        .logo-fallback {
-            font-size: 1.4rem;
-            font-weight: 800;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-transform: uppercase;
+            color: #051108;
         }
 
         .btn-header {
-            background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
-            color: #fff;
+            background: var(--gradient);
+            color: #051108;
             padding: 8px 16px;
             border-radius: 50px;
-            font-weight: 700;
-            font-size: 0.85rem;
+            font-weight: 800;
+            font-size: 0.84rem;
             text-decoration: none;
             display: flex;
             align-items: center;
             gap: 6px;
-            transition: 0.3s ease;
-            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.28);
-            border: 1px solid rgba(255, 209, 102, 0.35);
+            transition: transform 0.25s ease;
         }
 
         .btn-header:hover {
-            transform: translateY(-2px) scale(1.02);
-            box-shadow: 0 6px 22px rgba(34, 197, 94, 0.45);
+            transform: translateY(-2px);
         }
 
+        @media (max-width: 860px) {
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .btn-header span { display: none; }
+            .currency-btn { padding: 5px 8px; font-size: 0.72rem; }
+        }
+
+        /* HERO EM DUAS COLUNAS NO DESKTOP */
         .hero {
-            padding: 130px 5% 55px;
-            background: radial-gradient(circle at 50% 25%, rgba(217, 30, 54, 0.16) 0%, rgba(245, 158, 11, 0.08) 42%, transparent 72%);
-            text-align: center;
-            display: flex;
-            flex-direction: column;
+            padding: 120px 5% 45px;
+            max-width: 1240px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 36px;
             align-items: center;
         }
 
-        .badge-premium {
-            background: rgba(245, 158, 11, 0.12);
-            color: var(--gold-soft);
-            padding: 7px 18px;
+        @media (max-width: 920px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 115px;
+            }
+            .hero-bullets { justify-items: center; }
+            .hero-cta-row { justify-content: center; }
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(34, 197, 94, 0.14);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            padding: 6px 16px;
             border-radius: 50px;
+            font-size: 0.78rem;
             font-weight: 700;
-            font-size: 0.8rem;
-            letter-spacing: 1.5px;
-            margin-bottom: 20px;
-            border: 1px solid rgba(255, 209, 102, 0.35);
             text-transform: uppercase;
-            box-shadow: 0 0 18px rgba(245, 158, 11, 0.15);
+            letter-spacing: 1px;
+            margin-bottom: 16px;
         }
 
         .hero h1 {
-            font-size: 2.8rem;
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 15px;
-            max-width: 820px;
+            font-size: 2.85rem;
+            font-weight: 900;
+            line-height: 1.12;
+            margin-bottom: 14px;
         }
 
         .hero h1 span {
@@ -266,22 +242,84 @@
             -webkit-text-fill-color: transparent;
         }
 
-        .hero .subtitle {
-            font-size: 1.1rem;
+        .hero-desc {
             color: var(--text-secondary);
-            max-width: 650px;
-            margin-bottom: 30px;
+            font-size: 1.02rem;
+            margin-bottom: 22px;
+            max-width: 560px;
         }
 
+        .hero-bullets {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        .hero-bullets li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.96rem;
+        }
+
+        .hero-bullets li i {
+            color: var(--primary);
+            font-size: 1.05rem;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .btn-cta-green {
+            background: var(--gradient);
+            color: #041108;
+            padding: 15px 28px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 0.96rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            animation: pulseGreen 2.7s infinite;
+            transition: transform 0.25s ease;
+        }
+
+        .btn-cta-green:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        .btn-outline-green {
+            background: rgba(34, 197, 94, 0.08);
+            color: #fff;
+            border: 1px solid rgba(34, 197, 94, 0.45);
+            padding: 15px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .btn-outline-green:hover {
+            background: rgba(34, 197, 94, 0.18);
+            transform: translateY(-2px);
+        }
+
+        /* CARROSSEL */
         .slider-section {
             width: 100%;
-            max-width: 900px;
-            margin: 0 auto 40px auto;
             position: relative;
             overflow: hidden;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 209, 102, 0.25);
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 28px rgba(217, 30, 54, 0.16);
+            border-radius: 22px;
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65), 0 0 28px rgba(34, 197, 94, 0.16);
         }
 
         .slides {
@@ -298,486 +336,412 @@
             width: 100%;
             height: auto;
             display: block;
-            border-radius: 20px;
         }
 
         .prev-btn, .next-btn {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(9, 11, 16, 0.72);
-            color: var(--gold-soft);
-            border: 1px solid rgba(255, 209, 102, 0.3);
-            padding: 12px 18px;
-            font-size: 1.2rem;
+            background: rgba(5, 10, 7, 0.75);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
             cursor: pointer;
             border-radius: 50%;
             z-index: 10;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
         }
 
         .prev-btn:hover, .next-btn:hover {
-            background: var(--gradient);
-            color: #fff;
-            transform: translateY(-50%) scale(1.08);
+            background: var(--primary);
+            color: #051108;
         }
 
-        .prev-btn { left: 15px; }
-        .next-btn { right: 15px; }
+        .prev-btn { left: 12px; }
+        .next-btn { right: 12px; }
 
         .slider-dots {
             text-align: center;
             position: absolute;
-            bottom: 15px;
+            bottom: 12px;
             width: 100%;
         }
 
         .dot {
             cursor: pointer;
-            height: 10px;
-            width: 10px;
+            height: 9px;
+            width: 9px;
             margin: 0 4px;
-            background-color: rgba(255, 255, 255, 0.45);
+            background-color: rgba(255, 255, 255, 0.4);
             border-radius: 50%;
             display: inline-block;
             transition: 0.3s;
         }
 
         .dot.active {
-            background-color: var(--gold-soft);
-            width: 25px;
+            background-color: var(--primary);
+            width: 24px;
             border-radius: 10px;
         }
 
-        .hero-checks {
+        /* FAIXA DE CATEGORIAS (INSPIRADA NA 4ª IMAGEM) */
+        .categories-strip {
+            max-width: 1120px;
+            margin: 10px auto 30px;
+            padding: 0 5%;
+        }
+
+        .categories-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(180px, 1fr));
-            gap: 15px;
-            max-width: 600px;
-            margin-bottom: 35px;
-            text-align: left;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
         }
 
-        @media (max-width: 600px) {
-            .hero-checks { grid-template-columns: 1fr; }
-            .hero h1 { font-size: 2.1rem; }
-            header { padding: 12px 3%; }
-            .btn-header span { display: none; }
+        @media (max-width: 760px) {
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
         }
 
-        .check-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.95rem;
-            font-weight: 600;
-        }
-
-        .check-item i { color: #34d399; }
-
-        .hero-buttons {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .btn-primary {
-            background: var(--btn-gradient);
-            background-size: 200% auto;
-            color: #fff;
-            padding: 16px 35px;
-            border-radius: 50px;
-            font-weight: 800;
-            font-size: 1rem;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.35s ease;
-            border: 1px solid rgba(255, 209, 102, 0.45);
-            animation: festivePulse 2.8s infinite;
-        }
-
-        .btn-primary:hover {
-            background-position: right center;
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 10px 28px rgba(245, 158, 11, 0.45);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 209, 102, 0.08);
-            color: var(--gold-soft);
-            padding: 16px 35px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1rem;
-            text-decoration: none;
-            border: 1px solid rgba(255, 209, 102, 0.35);
-            transition: all 0.3s ease;
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 209, 102, 0.16);
-            transform: translateY(-2px);
-            color: #fff;
-        }
-
-        .section-title {
-            text-align: center;
-            padding: 60px 5% 20px;
-        }
-
-        .section-title h2 {
-            font-size: 2.2rem;
-            font-weight: 800;
-        }
-
-        .section-title h2 span {
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .section-title p {
-            color: var(--text-secondary);
-        }
-
-        .benefits {
-            padding: 20px 5% 60px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .benefit-card {
-            background: rgba(18, 21, 30, 0.88);
+        .category-pill {
+            background: var(--bg-card);
             border: 1px solid var(--border);
-            padding: 30px 20px;
-            border-radius: 18px;
+            border-radius: 16px;
+            padding: 16px 10px;
             text-align: center;
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .benefit-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(255, 209, 102, 0.4);
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-        }
-
-        .benefit-card .icon-box {
-            font-size: 2.2rem;
-            margin-bottom: 15px;
-        }
-
-        .compatibility {
-            background: linear-gradient(180deg, rgba(25, 135, 84, 0.05) 0%, rgba(220, 38, 38, 0.05) 100%);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            padding: 60px 5%;
-            text-align: center;
-        }
-
-        .device-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 20px;
-            max-width: 1000px;
-            margin: 40px auto 0;
-        }
-
-        .device-card {
-            background: rgba(18, 21, 30, 0.9);
-            border: 1px solid var(--border);
-            padding: 20px;
-            border-radius: 14px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
-
-        .device-card:hover {
+        .category-pill:hover {
             transform: translateY(-4px);
-            border-color: rgba(255, 209, 102, 0.4);
+            border-color: var(--primary);
+            box-shadow: 0 8px 22px rgba(34, 197, 94, 0.18);
         }
 
-        .device-card i {
+        .category-pill i {
             display: block;
-            font-size: 2rem;
-            margin-bottom: 10px;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .category-pill span {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* TÍTULOS DE SEÇÃO */
+        .section-head {
+            text-align: center;
+            padding: 55px 5% 18px;
+        }
+
+        .section-head h2 {
+            font-size: 2.15rem;
+            font-weight: 900;
+        }
+
+        .section-head h2 span {
             background: var(--gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
+        .section-head p {
+            color: var(--text-secondary);
+            margin-top: 6px;
+        }
+
+        /* PLANOS */
         .plans {
-            padding: 60px 5%;
-            max-width: 1300px;
+            padding: 20px 5% 65px;
+            max-width: 1320px;
             margin: 0 auto;
         }
 
         .plans-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            margin-top: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+            gap: 24px;
+            margin-top: 28px;
         }
 
-        /* ESTILO DOS CARTOES AJUSTADO AO TEMA NATALINO */
         .plan-card {
-            background: rgba(18, 21, 30, 0.94);
-            border: 1px solid rgba(255, 209, 102, 0.16);
-            border-radius: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
             padding: 28px 22px;
             position: relative;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            text-align: left;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .plan-card:hover {
             transform: translateY(-6px);
-            border-color: rgba(255, 209, 102, 0.42);
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), 0 0 22px rgba(245, 158, 11, 0.14);
+            border-color: var(--primary);
+            box-shadow: 0 14px 32px rgba(34, 197, 94, 0.18);
         }
 
         .plan-card.featured {
-            border: 2px solid var(--secondary);
-            box-shadow: 0 12px 34px rgba(220, 38, 38, 0.25), 0 0 26px rgba(245, 158, 11, 0.18);
+            border: 2px solid var(--lime);
+            box-shadow: 0 14px 36px rgba(132, 204, 22, 0.22);
         }
 
         .plan-badge {
             position: absolute;
-            top: -14px;
+            top: -13px;
             left: 50%;
             transform: translateX(-50%);
             background: var(--gradient);
-            color: white;
-            font-size: 0.75rem;
-            font-weight: 800;
-            padding: 5px 16px;
+            color: #051108;
+            font-size: 0.74rem;
+            font-weight: 900;
+            padding: 4px 16px;
             border-radius: 50px;
             text-transform: uppercase;
             white-space: nowrap;
-            letter-spacing: 1px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
         }
 
         .badge-economia {
             display: inline-block;
-            background-color: rgba(25, 135, 84, 0.2);
+            background: rgba(34, 197, 94, 0.14);
             color: #4ade80;
-            border: 1px solid rgba(74, 222, 128, 0.55);
-            font-size: 13px;
-            font-weight: 600;
-            padding: 6px 14px;
+            border: 1px solid rgba(74, 222, 128, 0.45);
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 5px 12px;
             border-radius: 20px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             text-transform: uppercase;
         }
 
         .plan-brand {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 700;
             letter-spacing: 1px;
-            color: var(--gold-soft);
+            color: var(--lime);
             text-transform: uppercase;
-            margin-bottom: 2px;
         }
 
         .plan-duration {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: #ffffff;
-            text-transform: uppercase;
-            margin-bottom: 15px;
-            line-height: 1.1;
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 12px;
+            line-height: 1.15;
         }
 
         .price-label {
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 700;
             color: var(--text-secondary);
             text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-top: 10px;
+            letter-spacing: 0.8px;
         }
 
         .price-original {
             text-decoration: line-through;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
+            color: #7d8d83;
+            font-size: 0.92rem;
             font-weight: 600;
-            display: block;
+            margin: 0 4px;
         }
 
         .plan-price-main {
-            font-size: 2.3rem;
+            font-size: 2.25rem;
             font-weight: 900;
-            color: #ffffff;
-            line-height: 1.1;
-            margin-bottom: 20px;
-        }
-
-        .plan-price-main span {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            font-weight: 500;
+            color: #fff;
+            line-height: 1.15;
+            margin: 4px 0 18px;
         }
 
         .plan-list {
             list-style: none;
-            margin-bottom: 25px;
-            padding: 0;
+            margin-bottom: 24px;
         }
 
         .plan-list li {
-            font-size: 14px;
-            color: #e4e4e7;
-            margin-bottom: 10px;
+            font-size: 0.88rem;
+            color: #e2ebe5;
+            margin-bottom: 9px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
         }
 
         .plan-list li .check-icon {
-            color: #4ade80;
-            font-weight: bold;
-            font-size: 14px;
+            color: var(--primary);
+            font-weight: 900;
         }
 
         .btn-plan {
             display: block;
             width: 100%;
             text-align: center;
-            background: var(--btn-gradient);
-            background-size: 200% auto;
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 15px;
+            background: var(--gradient);
+            color: #041108;
+            font-weight: 900;
+            font-size: 0.92rem;
             padding: 14px 0;
-            border-radius: 25px;
+            border-radius: 50px;
             text-decoration: none;
-            letter-spacing: 0.5px;
-            box-sizing: border-box;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 209, 102, 0.4);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
         .btn-plan:hover {
-            background-position: right center;
-            transform: translateY(-2px) scale(1.01);
-            box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(34, 197, 94, 0.35);
         }
 
         /* DEPOIMENTOS */
         .testimonials {
-            padding: 60px 5%;
-            max-width: 1100px;
+            padding: 20px 5% 65px;
+            max-width: 1120px;
             margin: 0 auto;
         }
 
         .testimonial-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-            margin-top: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 22px;
+            margin-top: 28px;
         }
 
         .testimonial-card {
-            background: rgba(18, 21, 30, 0.9);
+            background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 18px;
-            padding: 25px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            box-shadow: 0 6px 24px rgba(0,0,0,0.35);
         }
 
         .stars {
-            color: #fbbf24;
-            font-size: 1.1rem;
-            margin-bottom: 15px;
+            color: var(--gold);
+            font-size: 1rem;
+            margin-bottom: 12px;
         }
 
         .testimonial-text {
-            font-size: 0.95rem;
-            color: #e5e7eb;
+            font-size: 0.93rem;
+            color: #e4ede7;
             font-style: italic;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .user-info {
             display: flex;
             align-items: center;
-            gap: 15px;
-            border-top: 1px solid rgba(255,255,255,0.06);
-            padding-top: 15px;
+            gap: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 14px;
         }
 
         .user-avatar {
-            width: 48px;
-            height: 48px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
-            border: 2px solid var(--secondary);
+            border: 2px solid var(--primary);
             object-fit: cover;
         }
 
         .user-details h4 {
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 700;
         }
 
         .user-details span {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--text-secondary);
-            display: block;
         }
 
         .see-more-box {
             text-align: center;
-            margin-top: 35px;
+            margin-top: 30px;
+        }
+
+        /* DISPOSITIVOS E BENEFÍCIOS */
+        .info-band {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: rgba(12, 21, 16, 0.55);
+            padding: 25px 5% 70px;
+        }
+
+        .info-container {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .device-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 16px;
+            margin-top: 26px;
+        }
+
+        .device-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 18px 14px;
+            border-radius: 14px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.88rem;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .device-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .device-card i {
+            display: block;
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 8px;
         }
 
         /* FAQ */
         .faq {
-            padding: 60px 5% 80px;
-            max-width: 800px;
+            padding: 25px 5% 75px;
+            max-width: 820px;
             margin: 0 auto;
         }
 
         .faq-accordion {
-            margin-top: 30px;
+            margin-top: 26px;
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 12px;
         }
 
         .faq-item {
-            background: rgba(18, 21, 30, 0.9);
+            background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 14px;
             overflow: hidden;
         }
 
         .faq-question {
-            padding: 20px;
+            padding: 18px 20px;
             font-weight: 700;
+            font-size: 0.95rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             cursor: pointer;
-            transition: color 0.2s ease;
         }
 
-        .faq-question:hover {
-            color: var(--gold-soft);
+        .faq-question i {
+            color: var(--primary);
         }
 
         .faq-answer {
@@ -785,54 +749,74 @@
             overflow: hidden;
             padding: 0 20px;
             color: var(--text-secondary);
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             transition: max-height 0.3s ease, padding 0.3s ease;
         }
 
         .faq-item.active .faq-answer {
-            max-height: 250px;
-            padding: 0 20px 20px 20px;
+            max-height: 240px;
+            padding: 0 20px 18px 20px;
             border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
+        /* CTA FINAL & RODAPÉ */
         .cta-final {
-            background: radial-gradient(circle at bottom, rgba(220, 38, 38, 0.16) 0%, rgba(245, 158, 11, 0.08) 45%, transparent 75%);
-            border-top: 1px solid var(--border);
             text-align: center;
             padding: 60px 5%;
+            background: radial-gradient(circle at bottom, rgba(34, 197, 94, 0.18) 0%, transparent 70%);
+            border-top: 1px solid var(--border);
+        }
+
+        .cta-final h2 {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 8px;
         }
 
         footer {
-            background: #06070b;
+            background: #040705;
             border-top: 1px solid var(--border);
-            padding: 50px 5% 20px;
-            font-size: 0.9rem;
+            padding: 48px 5% 20px;
+            font-size: 0.88rem;
             color: var(--text-secondary);
         }
 
         .footer-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 40px;
-            max-width: 1200px;
-            margin: 0 auto 40px auto;
+            gap: 36px;
+            max-width: 1160px;
+            margin: 0 auto 36px;
         }
 
         .footer-col h4 {
-            color: var(--text);
-            margin-bottom: 20px;
-            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 16px;
+            font-size: 1.02rem;
         }
 
-        .footer-col ul { list-style: none; }
-        .footer-col ul li { margin-bottom: 10px; }
-        .footer-col ul li a { color: var(--text-secondary); text-decoration: none; transition: 0.3s; }
-        .footer-col ul li a:hover { color: var(--gold-soft); }
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary);
+        }
 
         .footer-bottom {
             text-align: center;
             border-top: 1px solid var(--border);
-            padding-top: 20px;
+            padding-top: 18px;
             font-size: 0.8rem;
         }
 
@@ -840,19 +824,18 @@
             position: fixed;
             bottom: 20px;
             right: 20px;
-            background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
-            color: white;
-            width: 60px;
-            height: 60px;
+            background: var(--gradient);
+            color: #041108;
+            width: 58px;
+            height: 58px;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 1.8rem;
-            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.45);
+            font-size: 1.7rem;
+            box-shadow: 0 6px 22px rgba(34, 197, 94, 0.45);
             z-index: 1000;
             text-decoration: none;
-            border: 2px solid rgba(255, 209, 102, 0.55);
             transition: transform 0.25s ease;
         }
 
@@ -863,8 +846,11 @@
         .modal {
             display: none;
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.85);
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
             z-index: 2000;
             justify-content: center;
             align-items: center;
@@ -874,9 +860,9 @@
         .modal-content {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            padding: 30px;
+            padding: 28px;
             border-radius: 16px;
-            max-width: 650px;
+            max-width: 640px;
             max-height: 80vh;
             overflow-y: auto;
             position: relative;
@@ -884,7 +870,8 @@
 
         .close-modal {
             position: absolute;
-            top: 15px; right: 20px;
+            top: 14px;
+            right: 18px;
             font-size: 1.5rem;
             cursor: pointer;
             color: var(--text-secondary);
@@ -893,14 +880,19 @@
 </head>
 <body>
 
-    <!-- CHUVA DE NEVE NATALINA NO FUNDO -->
-    <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
-
-    <header>
-        <a href="#" class="logo">
+    <header id="inicio">
+        <a href="#inicio" class="logo">
             <img src="logo.png" alt="PedriinCanais" onerror="this.style.display='none'; document.getElementById('logo-text').style.display='block';">
             <span id="logo-text" class="logo-fallback" style="display:none;">PedriinCanais</span>
         </a>
+
+        <ul class="nav-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#planos">Planos</a></li>
+            <li><a href="#depoimentos">Avaliações</a></li>
+            <li><a href="#dispositivos">Dispositivos</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
 
         <div class="header-actions">
             <div class="currency-switch">
@@ -909,16 +901,31 @@
                 <button class="currency-btn" id="btnJPY" onclick="setCurrency('JPY')">🇯🇵 JPY</button>
             </div>
 
-            <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Vim%20pelo%20site%20pedriincanais.shop%20e%20quero%20o%20teste%20gr%C3%A1tis%20de%204%20horas." class="btn-header btn-shine" target="_blank">
+            <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Vim%20pelo%20site%20pedriincanais.shop%20e%20quero%20o%20teste%20gr%C3%A1tis%20de%204%20horas." class="btn-header btn-shine" target="_blank" rel="noopener noreferrer">
                 <i class="fab fa-whatsapp"></i> <span>Teste Grátis</span>
             </a>
         </div>
     </header>
 
     <section class="hero">
-        <span class="badge-premium">🎄 Especial de Natal • 100% Online e Seguro</span>
-        <h1>O MELHOR <span>IPTV</span> PARA SUA CASA NESTE NATAL</h1>
-        <p class="subtitle">Filmes, Séries, Canais Ao Vivo, Futebol, UFC, Fórmula 1 e muito mais sem travamentos!</p>
+        <div>
+            <span class="hero-tag"><i class="fas fa-bolt"></i> Streaming &amp; Esportes Ao Vivo</span>
+            <h1>ENTRETENIMENTO <span>SEM LIMITES</span> NA SUA TELA</h1>
+            <p class="hero-desc">Filmes, séries, canais ao vivo, futebol, UFC, Fórmula 1 e muito mais com estabilidade e qualidade em SD, HD, FHD e 4K.</p>
+
+            <ul class="hero-bullets">
+                <li><i class="fas fa-check-circle"></i> +40 mil filmes, séries e canais ao vivo</li>
+                <li><i class="fas fa-check-circle"></i> Ativação rápida com suporte 24h</li>
+                <li><i class="fas fa-check-circle"></i> Funciona no Brasil, Japão e onde você estiver</li>
+            </ul>
+
+            <div class="hero-cta-row">
+                <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Vim%20pelo%20site%20pedriincanais.shop%20e%20quero%20o%20teste%20gr%C3%A1tis%20de%204%20horas." class="btn-cta-green btn-shine" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-whatsapp"></i> TESTE GRÁTIS POR 4 HORAS
+                </a>
+                <a href="#planos" class="btn-outline-green">VER PLANOS</a>
+            </div>
+        </div>
 
         <div class="slider-section">
             <div class="slides" id="slidesContainer">
@@ -938,79 +945,31 @@
                 <span class="dot" onclick="currentSlide(4)"></span>
             </div>
         </div>
-
-        <div class="hero-checks">
-            <div class="check-item"><i class="fas fa-check-circle"></i> Ativação em minutos</div>
-            <div class="check-item"><i class="fas fa-check-circle"></i> Compatível com todos os aparelhos</div>
-            <div class="check-item"><i class="fas fa-check-circle"></i> Suporte humanizado 24h</div>
-            <div class="check-item"><i class="fas fa-check-circle"></i> Qualidade SD, HD, FHD e 4K</div>
-        </div>
-
-        <div class="hero-buttons">
-            <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Vim%20pelo%20site%20pedriincanais.shop%20e%20quero%20o%20teste%20gr%C3%A1tis%20de%204%20horas." class="btn-primary btn-shine" target="_blank">
-                <i class="fas fa-play"></i> SOLICITAR TESTE GRÁTIS
-            </a>
-            <a href="#planos" class="btn-secondary btn-shine">🎅 VER PLANOS DE NATAL</a>
-        </div>
     </section>
 
-    <section class="benefits-sec" id="beneficios">
-        <div class="section-title">
-            <h2>TUDO O QUE VOCÊ PRECISA EM <span>UM SÓ LUGAR</span></h2>
-            <p>A melhor experiência de entretenimento diretamente na sua tela.</p>
+    <div class="categories-strip">
+        <div class="categories-grid">
+            <div class="category-pill"><i class="fas fa-film"></i><span>Filmes</span></div>
+            <div class="category-pill"><i class="fas fa-tv"></i><span>Séries</span></div>
+            <div class="category-pill"><i class="fas fa-futbol"></i><span>Esportes</span></div>
+            <div class="category-pill"><i class="fas fa-broadcast-tower"></i><span>Canais</span></div>
+            <div class="category-pill"><i class="fas fa-star"></i><span>Novelas</span></div>
         </div>
-        <div class="benefits">
-            <div class="benefit-card">
-                <div class="icon-box">🎬</div>
-                <h3>Filmes e Lançamentos</h3>
-                <p>Os maiores sucessos do cinema e das plataformas de streaming atualizados semanalmente.</p>
-            </div>
-            <div class="benefit-card">
-                <div class="icon-box">📺</div>
-                <h3>Canais Ao Vivo</h3>
-                <p>Todos os canais abertos e fechados do Brasil e do mundo sem falhas.</p>
-            </div>
-            <div class="benefit-card">
-                <div class="icon-box">⚽</div>
-                <h3>Futebol e Esportes</h3>
-                <p>Estaduais, Brasileirão, Champions League, UFC, F1 e muito mais em 4K.</p>
-            </div>
-            <div class="benefit-card">
-                <div class="icon-box">🍿</div>
-                <h3>Séries Completas</h3>
-                <p>Temporadas completas e episódios novos disponibilizados rapidamente.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="compatibility" id="dispositivos">
-        <div class="section-title">
-            <h2>DISPOSITIVOS <span>COMPATÍVEIS</span></h2>
-            <p>Assista onde quiser, sem necessidade de equipamentos caros.</p>
-        </div>
-        <div class="device-grid">
-            <div class="device-card"><i class="fas fa-tv"></i>Smart TV</div>
-            <div class="device-card"><i class="fas fa-box-open"></i>TV Box</div>
-            <div class="device-card"><i class="fas fa-fire"></i>Fire TV Stick</div>
-            <div class="device-card"><i class="fas fa-mobile-alt"></i>Celular Android</div>
-            <div class="device-card"><i class="fab fa-apple"></i>iPhone / iPad</div>
-            <div class="device-card"><i class="fas fa-laptop"></i>Computador / PC</div>
-        </div>
-    </section>
+    </div>
 
     <!-- PLANOS -->
     <section class="plans" id="planos">
-        <div class="section-title">
-            <h2>PLANOS <span>ESPECIAIS DE NATAL</span></h2>
-            <p>Escolha o plano ideal para você e sua família.</p>
+        <div class="section-head">
+            <h2>PLANOS QUE CABEM <span>NO SEU BOLSO</span></h2>
+            <p>Escolha a duração ideal e assine direto pelo WhatsApp.</p>
         </div>
-        <div class="plans-grid">
 
+        <div class="plans-grid">
             <!-- PLANO 1 TELA MENSAL -->
             <div class="plan-card">
                 <div>
                     <div class="badge-economia" id="eco-p1">PLANO BASE</div>
-                    <div class="plan-brand">PLANO PEDRIINCANAIS • NATAL</div>
+                    <div class="plan-brand">PLANO PEDRIINCANAIS</div>
                     <div class="plan-duration">1 MÊS</div>
 
                     <div class="price-label">POR APENAS:</div>
@@ -1029,14 +988,14 @@
                         <li><span class="check-icon">✓</span> Assista no computador</li>
                     </ul>
                 </div>
-                <a id="link-p1" href="#" class="btn-plan btn-shine" target="_blank" rel="noopener noreferrer">🎄 ASSINAR AGORA</a>
+                <a id="link-p1" href="#" class="btn-plan btn-shine" target="_blank" rel="noopener noreferrer">ASSINAR AGORA</a>
             </div>
 
             <!-- PLANO 2 TELAS MENSAL -->
             <div class="plan-card">
                 <div>
                     <div class="badge-economia" id="eco-p2">DUPLO ACESSO</div>
-                    <div class="plan-brand">PLANO PEDRIINCANAIS • NATAL</div>
+                    <div class="plan-brand">PLANO PEDRIINCANAIS</div>
                     <div class="plan-duration">1 MÊS (2 TELAS)</div>
 
                     <div class="price-label">POR APENAS:</div>
@@ -1055,14 +1014,14 @@
                         <li><span class="check-icon">✓</span> Assista no computador</li>
                     </ul>
                 </div>
-                <a id="link-p2" href="#" class="btn-plan btn-shine" target="_blank" rel="noopener noreferrer">🎄 ASSINAR AGORA</a>
+                <a id="link-p2" href="#" class="btn-plan btn-shine" target="_blank" rel="noopener noreferrer">ASSINAR AGORA</a>
             </div>
 
             <!-- PLANO TRIMESTRAL -->
             <div class="plan-card">
                 <div>
                     <div class="badge-economia" id="eco-p3">Economize R$ 10,00</div>
-                    <div class="plan-brand">PLANO PEDRIINCANAIS • NATAL</div>
+                    <div class="plan-brand">PLANO PEDRIINCANAIS</div>
                     <div class="plan-duration">3 MESES</div>
 
                     <div class="price-label">DE <span class="price-original" id="orig-p3">R$ 105,00</span> POR APENAS:</div>
@@ -1081,14 +1040,14 @@
                         <li><span class="check-icon">✓</span> Assista no computador</li>
                     </ul>
                 </div>
-                <a id="link-p3" href="#" class="btn-plan btn-shine" target="_blank" rel="noopener noreferrer">🎄 ASSINAR AGORA</a>
+                <a id="link-p3" href="#" class="btn-plan btn-shine" target="_blank" rel="noopener noreferrer">ASSINAR AGORA</a>
             </div>
 
             <!-- PLANO SEMESTRAL -->
             <div class="plan-card">
                 <div>
                     <div class="badge-economia" id="eco-p4">Economize R$ 50,00</div>
-                    <div class="plan-brand">PLANO PEDRIINCANAIS • NATAL</div>
+                    <div class="plan-brand">PLANO PEDRIINCANAIS</div>
                     <div class="plan-duration">6 MESES</div>
 
                     <div class="price-label">DE <span class="price-original" id="orig-p4">R$ 210,00</span> POR APENAS:</div>
@@ -1106,15 +1065,15 @@
                         <li><span class="check-icon">✓</span> Assista no computador</li>
                     </ul>
                 </div>
-                <a id="link-p4" href="#" class="btn-plan btn-shine" target="_blank" rel="noopener noreferrer">🎄 ASSINAR AGORA</a>
+                <a id="link-p4" href="#" class="btn-plan btn-shine" target="_blank" rel="noopener noreferrer">ASSINAR AGORA</a>
             </div>
 
             <!-- PLANO ANUAL VIP -->
             <div class="plan-card featured">
-                <span class="plan-badge">🎅 PRESENTE VIP DE NATAL</span>
+                <span class="plan-badge">👑 O MAIS VENDIDO</span>
                 <div>
-                    <div class="badge-economia" id="eco-p5" style="margin-top: 10px;">Economize R$ 170,00</div>
-                    <div class="plan-brand">PLANO PEDRIINCANAIS • NATAL</div>
+                    <div class="badge-economia" id="eco-p5" style="margin-top: 8px;">Economize R$ 170,00</div>
+                    <div class="plan-brand">PLANO PEDRIINCANAIS</div>
                     <div class="plan-duration">1 ANO VIP</div>
 
                     <div class="price-label">DE <span class="price-original" id="orig-p5">R$ 420,00</span> POR APENAS:</div>
@@ -1132,17 +1091,16 @@
                         <li><span class="check-icon">✓</span> Assista no computador</li>
                     </ul>
                 </div>
-                <a id="link-p5" href="#" class="btn-plan btn-shine" target="_blank" rel="noopener noreferrer">🎄 ASSINAR AGORA</a>
+                <a id="link-p5" href="#" class="btn-plan btn-shine" target="_blank" rel="noopener noreferrer">ASSINAR AGORA</a>
             </div>
-
         </div>
     </section>
 
-    <!-- DEPOIMENTOS EM DESTAQUE -->
+    <!-- DEPOIMENTOS -->
     <section class="testimonials" id="depoimentos">
-        <div class="section-title">
-            <h2>AVALIAÇÕES DOS <span>NOSSOS CLIENTES</span></h2>
-            <p>Veja o que quem já usa o PedriinCanais fala sobre o nosso serviço!</p>
+        <div class="section-head">
+            <h2>QUEM USA <span>RECOMENDA</span></h2>
+            <p>Avaliações reais de clientes que acompanham a programação todos os dias.</p>
         </div>
 
         <div class="testimonial-grid" id="testimonialGrid">
@@ -1150,16 +1108,35 @@
         </div>
 
         <div class="see-more-box">
-            <a href="comentarios.html" class="btn-secondary" style="display: inline-flex; align-items: center; gap: 10px;">
+            <a href="comentarios.html" class="btn-outline-green" style="display: inline-flex; align-items: center; gap: 10px;">
                 <i class="fas fa-comments"></i> Ver Todas as Avaliações / Deixar um Comentário
             </a>
         </div>
     </section>
 
+    <!-- DISPOSITIVOS -->
+    <section class="info-band" id="dispositivos">
+        <div class="info-container">
+            <div class="section-head" style="padding-top: 25px;">
+                <h2>ASSISTA ONDE <span>QUISER</span></h2>
+                <p>Compatível com os principais aparelhos da sua casa.</p>
+            </div>
+            <div class="device-grid">
+                <div class="device-card"><i class="fas fa-tv"></i>Smart TV</div>
+                <div class="device-card"><i class="fas fa-box-open"></i>TV Box</div>
+                <div class="device-card"><i class="fas fa-fire"></i>Fire TV Stick</div>
+                <div class="device-card"><i class="fas fa-mobile-alt"></i>Celular Android</div>
+                <div class="device-card"><i class="fab fa-apple"></i>iPhone / iPad</div>
+                <div class="device-card"><i class="fas fa-laptop"></i>Computador / PC</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
     <section class="faq" id="faq">
-        <div class="section-title">
-            <h2>TUDO O QUE VOCÊ <span>PRECISA SABER</span></h2>
-            <p>Ainda com dúvidas? Fale conosco no WhatsApp que respondemos na hora.</p>
+        <div class="section-head">
+            <h2>DÚVIDAS <span>FREQUENTES</span></h2>
+            <p>Respostas diretas para você começar sem complicação.</p>
         </div>
 
         <div class="faq-accordion">
@@ -1196,9 +1173,9 @@
     </section>
 
     <section class="cta-final">
-        <h2>AINDA TEM DÚVIDAS?</h2>
-        <p style="color: var(--text-secondary); margin-bottom: 25px;">Chame nossa equipe no WhatsApp para tirar qualquer dúvida na hora!</p>
-        <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Ainda%20tenho%20algumas%20d%C3%BAvidas%20sobre%20o%20servi%C3%A7o." class="btn-primary btn-shine" style="display:inline-flex;" target="_blank">
+        <h2>PRONTO PARA COMEÇAR?</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 24px;">Chame no WhatsApp agora e solicite seu teste grátis ou assinatura.</p>
+        <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Ainda%20tenho%20algumas%20d%C3%BAvidas%20sobre%20o%20servi%C3%A7o." class="btn-cta-green btn-shine" target="_blank" rel="noopener noreferrer">
             <i class="fab fa-whatsapp"></i> FALE CONOSCO NO WHATSAPP
         </a>
     </section>
@@ -1206,16 +1183,16 @@
     <footer>
         <div class="footer-grid">
             <div class="footer-col">
-                <h4 style="color:var(--gold-soft)">🎄 PEDRIINCANAIS</h4>
-                <p>O melhor serviço de entretenimento online do Brasil e do Japão. Qualidade, estabilidade e suporte 24 horas.</p>
+                <h4 style="color: var(--primary);">PEDRIINCANAIS</h4>
+                <p>Entretenimento online com estabilidade, variedade de conteúdos e suporte dedicado.</p>
             </div>
             <div class="footer-col">
                 <h4>NAVEGAR</h4>
                 <ul>
-                    <li><a href="#beneficios">Benefícios</a></li>
-                    <li><a href="#dispositivos">Dispositivos</a></li>
+                    <li><a href="#inicio">Início</a></li>
                     <li><a href="#planos">Planos</a></li>
-                    <li><a href="comentarios.html">Comentários</a></li>
+                    <li><a href="#depoimentos">Avaliações</a></li>
+                    <li><a href="#dispositivos">Dispositivos</a></li>
                     <li><a href="#faq">FAQ</a></li>
                 </ul>
             </div>
@@ -1228,16 +1205,16 @@
             </div>
             <div class="footer-col">
                 <h4>FALE CONOSCO</h4>
-                <p><i class="fab fa-whatsapp" style="color:var(--accent)"></i> (11) 98253-9475</p>
-                <p style="margin-top: 10px;">Atendimento Diário das 08h às 00h</p>
+                <p><i class="fab fa-whatsapp" style="color: var(--whatsapp);"></i> (11) 98253-9475</p>
+                <p style="margin-top: 8px;">Atendimento Diário das 08h às 00h</p>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 PedriinCanais - Todos os direitos reservados. Feliz Natal!</p>
+            <p>&copy; 2026 PedriinCanais - Todos os direitos reservados.</p>
         </div>
     </footer>
 
-    <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20o%20teste%20gr%C3%A1tis." class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+    <a href="https://wa.me/5511982539475?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20o%20teste%20gr%C3%A1tis." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -1281,7 +1258,7 @@
 
         function buildWhatsAppLink(planoNome, price) {
             const mensagem = [
-                "Olá! Vim pelo site pedriincanais.shop (Especial de Natal). 🎄",
+                "Olá! Vim pelo site pedriincanais.shop.",
                 "",
                 `📌 *Plano escolhido:* ${planoNome}`,
                 `💰 *Valor:* ${price}`,
@@ -1316,25 +1293,7 @@
 
         setCurrency('BRL');
 
-        // Gera flocos de neve suaves no fundo
-        (function createSnowflakes() {
-            const snowLayer = document.getElementById('snowLayer');
-            if (!snowLayer) return;
-            const count = 24;
-            for (let i = 0; i < count; i++) {
-                const flake = document.createElement('span');
-                flake.className = 'snowflake';
-                flake.innerHTML = '❄';
-                flake.style.left = `${Math.random() * 100}%`;
-                flake.style.fontSize = `${(Math.random() * 10 + 10).toFixed(1)}px`;
-                const duration = (Math.random() * 8 + 9).toFixed(1);
-                flake.style.animationDuration = `${duration}s`;
-                flake.style.animationDelay = `${(Math.random() * 8).toFixed(1)}s`;
-                snowLayer.appendChild(flake);
-            }
-        })();
-
-        // Lógica do Slider
+        // Slider
         let slideIndex = 0;
         const slides = document.getElementById('slidesContainer');
         const dots = document.querySelectorAll('.dot');
@@ -1390,7 +1349,7 @@
                             <p class="testimonial-text">"${item.texto}"</p>
                         </div>
                         <div class="user-info">
-                            <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(item.nome)}&background=d91e36&color=fff" alt="${item.nome}" class="user-avatar">
+                            <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(item.nome)}&background=16a34a&color=fff" alt="${item.nome}" class="user-avatar">
                             <div class="user-details">
                                 <h4>${item.nome}</h4>
                                 <span>${item.local}</span>
@@ -1401,7 +1360,7 @@
             }).join('');
         }
 
-        // Lógica da Acordeão do FAQ
+        // FAQ
         const faqItems = document.querySelectorAll('.faq-item');
         faqItems.forEach(item => {
             const question = item.querySelector('.faq-question');
@@ -1420,14 +1379,14 @@
             });
         });
 
-        // Modais de Termos e Privacidade
+        // Modais
         function openModal(type) {
             const modal = document.getElementById('modalLegal');
             const modalText = document.getElementById('modalText');
 
-            if(type === 'privacidade') {
+            if (type === 'privacidade') {
                 modalText.innerHTML = `
-                    <h2 style="margin-bottom:15px; color:var(--gold-soft);">Política de Privacidade</h2>
+                    <h2 style="margin-bottom:15px; color:var(--primary);">Política de Privacidade</h2>
                     <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:15px;">Última atualização: 12/09/2026</p>
                     <p>Esta página é mantida pela <strong>PedriinCanais</strong> para explicar de forma transparente como protegemos seus dados seguindo a Lei Geral de Proteção de Dados (LGPD).</p>
                     <br>
@@ -1439,7 +1398,7 @@
                 `;
             } else {
                 modalText.innerHTML = `
-                    <h2 style="margin-bottom:15px; color:var(--gold-soft);">Termos de Uso</h2>
+                    <h2 style="margin-bottom:15px; color:var(--primary);">Termos de Uso</h2>
                     <p>Ao contratar nossos serviços, você concorda com o uso de nossos aplicativos e conexões de internet compatíveis para visualização de mídias online.</p>
                 `;
             }
